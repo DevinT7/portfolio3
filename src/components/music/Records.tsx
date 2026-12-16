@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Track } from "@/lib/spotify";
 import { loadSpotifyApi, type EmbedController } from "./spotifyEmbed";
+import { AlbumIntro, introFor } from "./AlbumIntro";
 
 const DROP_MS = 450; // without Spotify: arm lifts, record swaps, then the needle drops
 
@@ -20,6 +21,7 @@ export function Records({ records }: { records: Track[] }) {
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [live, setLive] = useState(false); // Spotify embed ready
+  const [intro, setIntro] = useState(false); // the album intro plays each time a new record goes on
   const root = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<EmbedController | null>(null);
@@ -68,6 +70,7 @@ export function Records({ records }: { records: Track[] }) {
     const p = player.current;
     if (i === current) return p ? p.resume() : setPlaying(true);
     setCurrent(i);
+    setIntro(true);
     setPlaying(false); // the arm lifts; Spotify's playback update drops it again
     if (p && uri) {
       p.loadUri(uri);
@@ -107,6 +110,7 @@ export function Records({ records }: { records: Track[] }) {
               </span>
               {/* Light stays put while the record turns. */}
               <span className="vinyl-sheen pointer-events-none absolute inset-0 rounded-full" />
+              {intro && <AlbumIntro key={`intro-${rec.id}`} cover={rec.cover} intro={introFor(rec.album)} onDone={() => setIntro(false)} />}
             </button>
 
             {/* Tonearm: pivot top right; swings 22° onto the record. */}
