@@ -16,7 +16,7 @@ export async function Music() {
   const records = music.tracks.filter((t) => !seen.has(t.albumId) && seen.add(t.albumId)).slice(0, CRATE);
 
   return (
-    <Chapter id="music-label" title="Music" note={music.sample ? "Recently played" : "On repeat"}>
+    <Chapter id="music-label" title="Music" note="On repeat">
       <Records records={records} />
     </Chapter>
   );
