@@ -9,6 +9,8 @@ export type Track = {
   albumId: string;
   year: number;
   cover: string;
+  /** spotify:track:… — lets the turntable play it through Spotify's embed. */
+  uri?: string;
   url?: string;
 };
 
@@ -70,6 +72,7 @@ const topClean = unstable_cache(
             albumId: t.album.id,
             year: Number(t.album.release_date.slice(0, 4)),
             cover,
+            uri: `spotify:track:${t.id}`,
             url: t.external_urls?.spotify,
           };
         })
@@ -83,37 +86,36 @@ const topClean = unstable_cache(
 );
 
 /**
- * Placeholder records for local development only, so the section can be seen before Spotify is
- * connected. Not your listening: real data replaces it as soon as the SPOTIFY_* env vars are set.
- * All tracks are marked not explicit by Apple Music, which the covers come from.
+ * Placeholder records for local development only, so the section can be seen (and played) before
+ * Spotify is connected. Not your listening: real data replaces it as soon as the SPOTIFY_* env vars
+ * are set. All are clean tracks.
  */
-const SAMPLE: Track[] = [
-  ["Take On Me", "a-ha", "Hunting High and Low", 1985, "Music/c6/e1/c8/mzi.ixgzfcmc.jpg"],
-  ["Everybody Wants to Rule the World", "Tears for Fears", "Songs from the Big Chair", 1985, "Music211/v4/74/41/43/744143ae-afad-8380-106e-1c1bc48922e4/14UMGIM34762.rgb.jpg"],
-  ["Africa", "Toto", "Toto IV", 1982, "Music115/v4/69/ce/d2/69ced240-07a7-2a04-bbab-2afbacf30809/074643772822.jpg"],
-  ["Billie Jean", "Michael Jackson", "Thriller", 1982, "Music115/v4/32/4f/fd/324ffda2-9e51-8f6a-0c2d-c6fd2b41ac55/074643811224.jpg"],
-  ["Running Up That Hill", "Kate Bush", "Hounds of Love", 1985, "Music116/v4/62/97/32/62973286-5bb3-0de7-c051-8b2de8d95472/cover.jpg"],
-  ["Everywhere", "Fleetwood Mac", "Tango in the Night", 1987, "Music125/v4/07/7a/2f/077a2f8e-d348-34be-fd5f-f7b655e1dc7c/603497872893.jpg"],
-  ["I Wanna Dance with Somebody", "Whitney Houston", "Whitney", 1987, "Music115/v4/86/b5/25/86b525b1-bff1-4bf6-6112-531251b3d672/dj.hthdmusj.jpg"],
-  ["You Make My Dreams", "Daryl Hall & John Oates", "Voices", 1980, "Music124/v4/e0/96/ad/e096ad2e-7ec8-480e-8ddf-d9aa469d4610/828765861427.jpg"],
-  ["Every Breath You Take", "The Police", "Synchronicity", 1983, "Music221/v4/91/22/4d/91224d23-76f8-0ca3-da49-41f9aeeba1d4/23UM1IM00741.rgb.jpg"],
-  ["Dreams", "Fleetwood Mac", "Rumours", 1977, "Music125/v4/dd/77/35/dd773533-06a7-4566-bef4-2c43c24d08f6/603497925759.jpg"],
-  ["Blinding Lights", "The Weeknd", "After Hours", 2020, "Music125/v4/6f/bc/e6/6fbce6c4-c38c-72d8-4fd0-66cfff32f679/20UMGIM12176.rgb.jpg"],
-].map(([title, artist, album, year, path]) => ({
-  id: String(title),
+/**
+ * A snapshot of your recent clean plays (Spotify marks none of them explicit), shown until the
+ * live keys are set. Columns: track id, title, artist, album, album id, year, cover image id.
+ */
+const SNAPSHOT: Track[] = [
+  ["5hXEcqQhEjfZdbIZLO8mf2", "Everything She Wants", "Wham!", "Make It Big", "02f3y3NTsddjdUMoNiBppI", 1984, "a2fc41b0dd6ce4f0d16a4c46"],
+  ["4jhsuQCUCJKA5f0bXb6XdJ", "It's My Life", "Talk Talk", "It's My Life", "152Hw6E0tNz3EQNq9c1CDf", 1984, "e01bb936ba3efeb611838813"],
+  ["1CgmY8fVN7kstVDZmsdM5k", "P.Y.T. (Pretty Young Thing)", "Michael Jackson", "Thriller", "2ANVost0y2y52ema1E9xAZ", 1982, "32a7d87248d1b75463483df5"],
+  ["1HibhNhwk2tljwC4BGGLXV", "I Can't Help It", "Michael Jackson", "Off the Wall", "2ZytN2cY4Zjrr9ukb2rqTP", 1979, "2b74bf21c7e4f56758610949"],
+].map(([id, title, artist, album, albumId, year, img]) => ({
+  id: String(id),
   title: String(title),
   artist: String(artist),
   album: String(album),
-  albumId: String(album),
+  albumId: String(albumId),
   year: Number(year),
-  cover: `https://is1-ssl.mzstatic.com/image/thumb/${path}/600x600bb.jpg`,
+  cover: `https://i.scdn.co/image/ab67616d00001e02${img}`,
+  uri: `spotify:track:${id}`,
+  url: `https://open.spotify.com/track/${id}`,
 }));
 
-/** Clean top tracks from Spotify; the sample in development; null when there's nothing to show. */
-export async function getMusic(): Promise<Music | null> {
+/** Clean top tracks from Spotify, or the snapshot until the keys are set or if Spotify fails. */
+export async function getMusic(): Promise<Music> {
   if (ID && SECRET && REFRESH) {
     const tracks = await topClean();
     if (tracks?.length) return { tracks, sample: false };
   }
-  return process.env.NODE_ENV === "development" ? { tracks: SAMPLE, sample: true } : null;
+  return { tracks: SNAPSHOT, sample: true };
 }

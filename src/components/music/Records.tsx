@@ -2,53 +2,84 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Track } from "@/lib/spotify";
+import { loadSpotifyApi, type EmbedController } from "./spotifyEmbed";
 
-type Decade = { decade: number; n: number };
-
-const DROP_MS = 450; // arm lifts, record swaps, then the needle drops
-const SEGMENTS = 10; // lights per decade meter
+const DROP_MS = 450; // without Spotify: arm lifts, record swaps, then the needle drops
 
 /**
  * A turntable and a crate. The crate holds one sleeve per album; pick one and the arm lifts, the
  * record swaps onto the platter and the needle drops. Click the record to lift or drop the needle.
- * The needle first drops when the section scrolls into view. Spins at 33⅓ rpm; still under
- * reduced motion.
+ *
+ * With Spotify track URIs, the turntable drives a Spotify player embed below it: the needle is down
+ * exactly while Spotify is playing, whether started from the record, a sleeve or the embed's own
+ * button, and it lifts when the track ends. The embed loads as the section nears the screen; sound
+ * only ever starts from a click. Without URIs (or if Spotify can't load) it's the same turntable,
+ * silent. Spins at 33⅓ rpm; still under reduced motion.
  */
-export function Records({ records, decades, total }: { records: Track[]; decades: Decade[]; total: number }) {
+export function Records({ records }: { records: Track[] }) {
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [live, setLive] = useState(false); // Spotify embed ready
   const root = useRef<HTMLDivElement>(null);
+  const host = useRef<HTMLDivElement>(null);
+  const player = useRef<EmbedController | null>(null);
   const drop = useRef<number | undefined>(undefined);
+  const first = records[0]?.uri;
 
   useEffect(() => {
     const el = root.current;
-    if (!el) return;
+    if (!el || !first) return;
+    let dead = false;
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        drop.current = window.setTimeout(() => setPlaying(true), 600);
+        loadSpotifyApi().then((api) => {
+          if (dead || !host.current) return;
+          // Spotify replaces this element with its iframe, so React never owns it.
+          const slot = document.createElement("div");
+          host.current.appendChild(slot);
+          api.createController(slot, { uri: first, width: "100%", height: 80 }, (c) => {
+            if (dead) return c.destroy();
+            player.current = c;
+            setLive(true);
+            c.addListener("playback_update", ({ data }) => {
+              const ended = data.duration > 0 && data.position >= data.duration;
+              setPlaying(!data.isPaused && !ended);
+            });
+          });
+        });
       },
-      { threshold: 0.4 },
+      { rootMargin: "600px 0px" },
     );
     io.observe(el);
     return () => {
+      dead = true;
       io.disconnect();
+      player.current?.destroy();
+      player.current = null;
       window.clearTimeout(drop.current);
     };
-  }, []);
+  }, [first]);
 
   const pick = (i: number) => {
     window.clearTimeout(drop.current);
-    if (i === current) return setPlaying(true);
-    setPlaying(false);
+    const uri = records[i].uri;
+    const p = player.current;
+    if (i === current) return p ? p.resume() : setPlaying(true);
     setCurrent(i);
-    drop.current = window.setTimeout(() => setPlaying(true), DROP_MS);
+    setPlaying(false); // the arm lifts; Spotify's playback update drops it again
+    if (p && uri) {
+      p.loadUri(uri);
+      p.play();
+    } else {
+      drop.current = window.setTimeout(() => setPlaying(true), DROP_MS);
+    }
   };
 
+  const toggle = () => (player.current ? player.current.togglePlay() : setPlaying((p) => !p));
+
   const rec = records[current];
-  const max = Math.max(...decades.map((d) => d.n));
-  const top = decades.find((d) => d.n === max)!;
 
   return (
     <div ref={root}>
@@ -59,9 +90,9 @@ export function Records({ records, decades, total }: { records: Track[]; decades
             <div className="platter absolute rounded-full" style={{ left: "4%", top: "12%", width: "80%", height: "80%" }} />
             <button
               type="button"
-              onClick={() => setPlaying((p) => !p)}
+              onClick={toggle}
               aria-label={playing ? `Lift the needle off ${rec.title}` : `Play ${rec.title}`}
-              className="absolute rounded-full"
+              className="absolute cursor-pointer rounded-full transition-transform duration-300 ease-[var(--ease-out)] hover:scale-[1.01]"
               style={{ left: "6%", top: "14%", width: "76%", height: "76%" }}
             >
               <span
@@ -108,18 +139,20 @@ export function Records({ records, decades, total }: { records: Track[]; decades
               <span>
                 {rec.artist} · {rec.year}
               </span>
-              {rec.url && (
+              {rec.url && !live && (
                 <a href={rec.url} target="_blank" rel="noopener" className="text-fg transition-colors hover:text-accent">
                   Spotify ↗
                 </a>
               )}
             </p>
+            {/* Spotify's player, driven by the turntable (see the effect above). */}
+            <div ref={host} className={`overflow-hidden rounded-[12px] transition-opacity duration-500 ${live ? "mt-4 opacity-100" : "h-0 opacity-0"}`} />
           </div>
         </div>
 
-        {/* Crate + decades */}
-        <div className="flex flex-col justify-between gap-12 lg:col-span-7">
-          <ul className="grid grid-cols-3 gap-x-3 gap-y-6 pt-3 sm:grid-cols-4 md:gap-x-4">
+        {/* Crate */}
+        <div className="lg:col-span-7">
+          <ul className="grid grid-cols-3 gap-x-3 gap-y-5 pt-3 sm:grid-cols-4 md:gap-x-4">
             {records.map((r, i) => {
               const on = i === current;
               return (
@@ -146,32 +179,6 @@ export function Records({ records, decades, total }: { records: Track[]; decades
             })}
           </ul>
 
-          <div className="rise" data-reveal>
-            <p className="label mb-3">
-              By decade · {Math.round((top.n / total) * 100)}% {String(top.decade).slice(2)}s
-            </p>
-            {/* A level meter per decade: segments light up with its share of your top tracks. */}
-            <ul className="flex justify-between gap-2" aria-label="Top tracks by decade">
-              {decades.map((d) => {
-                const lit = d.n ? Math.max(1, Math.round((d.n / max) * SEGMENTS)) : 0;
-                return (
-                  <li key={d.decade} className="flex flex-col items-center gap-2" aria-label={`${d.decade}s: ${d.n} of ${total}`}>
-                    <span className="flex flex-col-reverse gap-[3px]" aria-hidden>
-                      {Array.from({ length: SEGMENTS }, (_, k) => (
-                        <span
-                          key={k}
-                          className={`meter block h-[5px] w-7 rounded-[1.5px] md:w-9 ${k < lit ? (d === top ? "bg-accent" : "bg-fg/45") : "bg-line"}`}
-                          data-lit={k < lit || undefined}
-                          style={{ "--k": k } as React.CSSProperties}
-                        />
-                      ))}
-                    </span>
-                    <span className="label">{String(d.decade).slice(2)}s</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
         </div>
       </div>
     </div>
