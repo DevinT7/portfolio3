@@ -33,10 +33,7 @@ export function Explore({ photos, places }: { photos: Photo[]; places: Place[] }
 
   return (
     <>
-      <section aria-labelledby="map-label" className="mb-16 md:mb-24">
-        <h2 id="map-label" className="label rise mb-3" data-reveal>
-          Been to · {places.length}
-        </h2>
+      <section aria-label="Map" className="mb-10 md:mb-14">
         <div ref={map} className="rise" data-reveal>
           <TravelMap places={places} selected={sel} onSelect={setSel} />
         </div>

@@ -289,3 +289,7 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
 .js .rise .meter { transition: background-color 0.25s ease calc(300ms + var(--k, 0) * 70ms); }
 html[data-nav] .rise .meter { transition: none; }
 @media (prefers-reduced-motion: reduce) { .js .rise .meter { transition: none; } }
+/* Chapter heading rule (Chapter.tsx) draws across once the heading scrolls in. */
+.js .rise .chapter-rule { transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease-move) 0.15s; }
+.js .rise.is-in .chapter-rule, html[data-nav] .rise .chapter-rule { transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rise .chapter-rule { transform: none; transition: none; } }

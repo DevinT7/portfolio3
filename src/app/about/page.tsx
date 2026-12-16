@@ -6,6 +6,7 @@ import { PageTransition } from "@/components/PageTransition";
 import { SiteDock } from "@/components/SiteDock";
 import { Explore } from "@/components/Explore";
 import { Music } from "@/components/music/Music";
+import { Chapter } from "@/components/Chapter";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -59,7 +60,9 @@ export default function About() {
         </section>
 
         <Music />
-        <Explore photos={photos} places={places} />
+        <Chapter id="travel-label" title="Travel" note={`Been to · ${places.length}`}>
+          <Explore photos={photos} places={places} />
+        </Chapter>
       </main>
 
       <footer

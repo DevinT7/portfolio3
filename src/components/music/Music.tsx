@@ -1,4 +1,5 @@
 import { getMusic } from "@/lib/spotify";
+import { Chapter } from "@/components/Chapter";
 import { Records } from "./Records";
 
 const CRATE = 12;
@@ -29,5 +30,9 @@ export async function Music() {
     n: byDecade.get(decade) ?? 0,
   }));
 
-  return <Records records={records} decades={decades} total={music.tracks.length} sample={music.sample} />;
+  return (
+    <Chapter id="music-label" title="Music" note={`On repeat · ${music.sample ? "sample" : "via Spotify"}`}>
+      <Records records={records} decades={decades} total={music.tracks.length} />
+    </Chapter>
+  );
 }

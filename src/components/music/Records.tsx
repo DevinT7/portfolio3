@@ -14,10 +14,10 @@ const SEGMENTS = 10; // lights per decade meter
  * The needle first drops when the section scrolls into view. Spins at 33⅓ rpm; still under
  * reduced motion.
  */
-export function Records({ records, decades, total, sample }: { records: Track[]; decades: Decade[]; total: number; sample: boolean }) {
+export function Records({ records, decades, total }: { records: Track[]; decades: Decade[]; total: number }) {
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const root = useRef<HTMLElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const drop = useRef<number | undefined>(undefined);
 
   useEffect(() => {
@@ -51,11 +51,7 @@ export function Records({ records, decades, total, sample }: { records: Track[];
   const top = decades.find((d) => d.n === max)!;
 
   return (
-    <section ref={root} aria-labelledby="music-label" className="mb-16 md:mb-24">
-      <h2 id="music-label" className="label rise mb-6" data-reveal>
-        On repeat · {sample ? "sample" : "via Spotify"}
-      </h2>
-
+    <div ref={root}>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Turntable */}
         <div className="rise lg:col-span-5" data-reveal>
@@ -178,6 +174,6 @@ export function Records({ records, decades, total, sample }: { records: Track[];
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
