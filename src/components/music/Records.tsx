@@ -146,13 +146,21 @@ export function Records({ records }: { records: Track[] }) {
               )}
             </p>
             {/* Spotify's player, driven by the turntable (see the effect above). */}
-            <div ref={host} className={`overflow-hidden rounded-[12px] transition-opacity duration-500 ${live ? "mt-4 opacity-100" : "h-0 opacity-0"}`} />
+            {/* Its space is held from the start, so the crate beside it doesn't jump when it loads. */}
+            <div
+              ref={host}
+              className={`overflow-hidden rounded-[12px] transition-opacity duration-500 ${first ? "mt-4 h-20" : "h-0"} ${live ? "opacity-100" : "opacity-0"}`}
+            />
           </div>
         </div>
 
-        {/* Crate */}
-        <div className="lg:col-span-7">
-          <ul className="grid grid-cols-3 gap-x-3 gap-y-5 pt-3 sm:grid-cols-4 md:gap-x-4">
+        {/* Crate. On wide screens it fills the turntable column's height exactly: each slot takes an
+            equal share, the sleeve sits at the bottom of it and the record peeks out above. */}
+        <div className="relative lg:col-span-7">
+          <ul
+            className="grid grid-cols-3 gap-x-3 gap-y-5 pt-3 sm:grid-cols-4 md:gap-x-4 lg:absolute lg:inset-0 lg:grid-rows-[repeat(var(--rows),1fr)] lg:gap-y-3 lg:pt-0"
+            style={{ "--rows": Math.ceil(records.length / 4) } as React.CSSProperties}
+          >
             {records.map((r, i) => {
               const on = i === current;
               return (
@@ -162,16 +170,21 @@ export function Records({ records }: { records: Track[] }) {
                     onClick={() => pick(i)}
                     aria-pressed={on}
                     aria-label={`${r.title} by ${r.artist}, ${r.album} (${r.year})`}
-                    className="sleeve group relative block aspect-square w-full"
+                    className="sleeve group relative block aspect-square w-full lg:aspect-auto lg:h-full"
                   >
                     {/* The record inside, which rises out of the sleeve on hover. */}
-                    {!on && <span className="vinyl sleeve-disc absolute inset-[5%] rounded-full" aria-hidden />}
+                    {!on && (
+                      <span
+                        className="vinyl sleeve-disc absolute inset-[5%] rounded-full lg:inset-auto lg:top-0 lg:left-[5%] lg:aspect-square lg:w-[90%]"
+                        aria-hidden
+                      />
+                    )}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={r.cover}
                       alt=""
                       loading="lazy"
-                      className={`relative size-full rounded-[6px] object-cover shadow-[0_6px_18px_rgb(0_0_0/0.18)] transition-[opacity,translate] duration-300 ease-[var(--ease-out)] ${on ? "opacity-35" : "group-hover:-translate-y-0.5"}`}
+                      className={`relative size-full rounded-[6px] object-cover lg:absolute lg:bottom-0 lg:left-0 lg:aspect-square lg:h-auto shadow-[0_6px_18px_rgb(0_0_0/0.18)] transition-[opacity,translate] duration-300 ease-[var(--ease-out)] ${on ? "opacity-35" : "group-hover:-translate-y-0.5"}`}
                     />
                   </button>
                 </li>

@@ -280,6 +280,8 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
 @keyframes spin { to { rotate: 360deg; } }
 .sleeve-disc { transition: translate 0.45s var(--ease-out); }
 .sleeve:hover .sleeve-disc, .sleeve:focus-visible .sleeve-disc { translate: 0 -22%; }
+/* On wide screens the record already peeks out of its sleeve; hover lifts it a little more. */
+@media (min-width: 64rem) { .sleeve:hover .sleeve-disc, .sleeve:focus-visible .sleeve-disc { translate: 0 -8%; } }
 @media (prefers-reduced-motion: reduce) {
   .vinyl.record-in { animation: none; }
   .sleeve-disc { transition: none; }
