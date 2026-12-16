@@ -56,18 +56,26 @@ export function AlbumIntro({ cover, intro }: { cover: string; intro: Intro }) {
         </>
       )}
       {intro === "sketch" && (
-        <>
-          {/* A pencil line sweeps across and redraws the cover as a sketch, then colour floods back. */}
-          <span className="intro-layer sketch-wipe">
-            <span className="intro-layer sketch-inner">
-              <span className="intro-layer sketch-paper" />
-              {img("sketch-pencil")}
-              <span className="intro-layer sketch-hatch" />
+        // A pencil line sweeps across and redraws the cover as a sketch on newsprint; then the page
+        // peels away corner first, folding back on itself, to the real cover underneath.
+        <span className="intro-layer sketch-wipe">
+          <span className="intro-layer sketch-inner">
+            <span className="peel-frame">
+              <span className="peel-window">
+                <span className="peel-content">
+                  <span className="intro-layer sketch-paper" />
+                  {img("sketch-pencil")}
+                  <span className="intro-layer sketch-hatch" />
+                </span>
+              </span>
+              <span className="peel-rider">
+                <span className="peel-cast" />
+                <span className="peel-flap" />
+              </span>
             </span>
-            <span className="sketch-line" />
           </span>
-          {img("sketch-color")}
-        </>
+          <span className="sketch-line" />
+        </span>
       )}
     </span>
   );

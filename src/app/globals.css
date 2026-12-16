@@ -316,9 +316,10 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
 }
 
 /* Sketch (Take on Me): after the video's pencil-drawn comic world. Every 5s a pencil line sweeps
-   across the label and redraws the cover as a hatched sketch, then colour floods back out from the
-   faces; the rest of each cycle is the plain cover. Percentages are of the 5s cycle. The wipe is a
-   window sliding in while its contents slide the other way, so it is all transforms. */
+   across the label and redraws the cover as a hatched sketch on newsprint, then the page peels away
+   from the bottom-right corner, folding back on itself, to the real cover underneath. Percentages
+   are of the 5s cycle. Every wipe is a window sliding one way while its contents slide the other,
+   so the whole thing is transforms. */
 .sketch-wipe {
   overflow: hidden;
   opacity: 0;
@@ -328,22 +329,22 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
 @keyframes sketch-wipe {
   0% { opacity: 1; transform: translate3d(-101%, 0, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   11% { transform: none; }
-  24% { opacity: 1; transform: none; }
-  24.1%, 100% { opacity: 0; transform: none; }
+  40% { opacity: 1; transform: none; }
+  40.1%, 100% { opacity: 0; transform: none; }
 }
 .sketch-inner { will-change: transform; animation: sketch-counter 5s infinite; }
 @keyframes sketch-counter {
   0% { transform: translate3d(101%, 0, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   11%, 100% { transform: none; }
 }
-.sketch-paper { background: #f4f1ea; }
+.sketch-paper { background: #eee8da; }
 .sketch-pencil { filter: grayscale(1) contrast(2.4) brightness(1.2); mix-blend-mode: multiply; }
 .sketch-hatch {
   background: repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.2) 0 1px, transparent 1px 4px);
   mix-blend-mode: multiply;
   animation: sketch-hatch 5s infinite;
 }
-@keyframes sketch-hatch { 0%, 11% { opacity: 1; animation-timing-function: ease-out; } 17%, 100% { opacity: 0; } }
+@keyframes sketch-hatch { 0%, 11% { opacity: 1; animation-timing-function: ease-out; } 17%, 100% { opacity: 0.35; } }
 /* The pencil: a soft graphite edge riding the front of the wipe. */
 .sketch-line {
   position: absolute;
@@ -355,12 +356,63 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
   animation: sketch-line 5s infinite;
 }
 @keyframes sketch-line { 0%, 9% { opacity: 1; } 12%, 100% { opacity: 0; } }
-.sketch-color { clip-path: circle(0% at 40% 45%); animation: sketch-color 5s infinite; }
-@keyframes sketch-color {
-  0%, 12% { clip-path: circle(0% at 40% 45%); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
-  24% { clip-path: circle(75% at 40% 45%); }
-  24.1%, 100% { clip-path: circle(0% at 40% 45%); }
+
+/* The peel. A frame turned 45deg (its x-axis runs corner to corner) holds a window onto the page;
+   sliding the window back along that axis moves the fold line from the bottom-right corner to the
+   top-left, while the page inside slides and turns the other way so it stays put. The flap (the
+   back of the page, folded over) and its shadow ride the fold. The frame is 144% so, turned, it
+   covers the whole label. */
+.peel-frame { position: absolute; left: -22%; top: -22%; width: 144%; height: 144%; transform: rotate(45deg); }
+.peel-window { position: absolute; inset: 0; overflow: hidden; will-change: transform; animation: peel-slide 5s infinite; }
+.peel-rider { position: absolute; inset: 0; will-change: transform; animation: peel-slide 5s infinite; }
+@keyframes peel-slide {
+  0%, 22% { transform: none; animation-timing-function: cubic-bezier(0.55, 0.05, 0.35, 1); }
+  40%, 100% { transform: translate3d(-100%, 0, 0); }
 }
+.peel-content {
+  position: absolute;
+  left: 15.278%;
+  top: 15.278%;
+  width: 69.444%;
+  height: 69.444%;
+  will-change: transform;
+  animation: peel-hold 5s infinite;
+}
+@keyframes peel-hold {
+  0%, 22% { transform: rotate(-45deg); animation-timing-function: cubic-bezier(0.55, 0.05, 0.35, 1); }
+  40%, 100% { transform: translate3d(144%, 0, 0) rotate(-45deg); }
+}
+.peel-flap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 20%;
+  transform-origin: 100% 50%;
+  /* The back of a newspaper page: faint columns of type showing through, shaded into the fold. */
+  background:
+    repeating-linear-gradient(0deg, rgb(60 55 45 / 0.12) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #d8d0bd, #f4efe3 55%, #e2dac7);
+  box-shadow: -4px 0 8px rgb(0 0 0 / 0.3);
+  will-change: transform;
+  animation: peel-flap 5s infinite;
+}
+@keyframes peel-flap {
+  0%, 22% { transform: scaleX(0); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+  27%, 100% { transform: scaleX(1); }
+}
+/* The page's shadow on the cover just past the fold. */
+.peel-cast {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 6%;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.35), transparent);
+  opacity: 0;
+  animation: peel-cast 5s infinite;
+}
+@keyframes peel-cast { 0%, 22% { opacity: 0; } 25%, 100% { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) { .album-intro { display: none; } }
 
