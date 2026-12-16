@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 
 /**
- * A short animation in the record's centre label, in the album's own style, played while it spins.
+ * A looping animation in the record's centre label, in the album's own style, while it plays.
  * Only some albums have one (see INTROS). Everything moves by transform and opacity alone (filters
  * and clips stay still) so it runs on the GPU. Styles live in globals.css under "Album intros";
  * hidden under reduced motion.
@@ -30,7 +30,7 @@ const BANDS = [
   [74, 26, -14, 160],
 ];
 
-export function AlbumIntro({ cover, intro, onDone }: { cover: string; intro: Intro; onDone: () => void }) {
+export function AlbumIntro({ cover, intro }: { cover: string; intro: Intro }) {
   const img = (className: string, style?: CSSProperties, key?: number) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img key={key} src={cover} alt="" draggable={false} className={`intro-layer ${className}`} style={style} />
@@ -39,12 +39,10 @@ export function AlbumIntro({ cover, intro, onDone }: { cover: string; intro: Int
   return (
     <span
       className={`album-intro intro-${intro} pointer-events-none absolute top-1/2 left-1/2 size-[36%] -translate-1/2 overflow-hidden rounded-full`}
-      onAnimationEnd={(e) => e.target === e.currentTarget && onDone()}
       aria-hidden
     >
       {intro === "glitch" && (
         <>
-          {img("intro-base")}
           {img("intro-split intro-split-a")}
           {img("intro-split intro-split-b")}
           {BANDS.map(([y, h, dx, hue], i) =>
@@ -54,7 +52,6 @@ export function AlbumIntro({ cover, intro, onDone }: { cover: string; intro: Int
               i,
             ),
           )}
-          <span className="intro-layer intro-dots" />
         </>
       )}
     </span>

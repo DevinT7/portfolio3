@@ -6,7 +6,6 @@ import { loadSpotifyApi, type EmbedController } from "./spotifyEmbed";
 import { AlbumIntro, introFor } from "./AlbumIntro";
 
 const DROP_MS = 450; // without Spotify: arm lifts, record swaps, then the needle drops
-const INTRO_EVERY_MS = 10000;
 
 /**
  * A turntable and a crate. The crate holds one sleeve per album; pick one and the arm lifts, the
@@ -22,7 +21,6 @@ export function Records({ records }: { records: Track[] }) {
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [live, setLive] = useState(false); // Spotify embed ready
-  const [introRun, setIntroRun] = useState(0); // bumps each time the album intro should play; 0 = none
   const root = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<EmbedController | null>(null);
@@ -71,7 +69,6 @@ export function Records({ records }: { records: Track[] }) {
     const p = player.current;
     if (i === current) return p ? p.resume() : setPlaying(true);
     setCurrent(i);
-    setIntroRun(0);
     // Decode the cover now so the intro's first frame is ready when the music starts.
     const art = new Image();
     art.src = records[i].cover;
@@ -89,19 +86,6 @@ export function Records({ records }: { records: Track[] }) {
 
   const rec = records[current];
   const introKind = introFor(rec.album);
-
-  // The intro plays once the music is actually going, then again every INTRO_EVERY_MS while it keeps
-  // playing, like Spotify's looping canvases. Pausing cuts it.
-  useEffect(() => {
-    if (!playing || !introKind) return;
-    const run = () => setIntroRun((n) => n + 1);
-    const start = window.setTimeout(run, 0);
-    const loop = window.setInterval(run, INTRO_EVERY_MS);
-    return () => {
-      window.clearTimeout(start);
-      window.clearInterval(loop);
-    };
-  }, [playing, introKind]);
 
   return (
     <div ref={root}>
@@ -125,10 +109,8 @@ export function Records({ records }: { records: Track[] }) {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={rec.cover} alt="" className="absolute top-1/2 left-1/2 size-[36%] -translate-1/2 rounded-full object-cover" />
-                {/* The intro plays in the label, so it turns with the record. */}
-                {introRun > 0 && playing && introKind && (
-                  <AlbumIntro key={`intro-${rec.id}-${introRun}`} cover={rec.cover} intro={introKind} onDone={() => setIntroRun(0)} />
-                )}
+                {/* Loops in the label while the music plays, turning with the record. */}
+                {playing && introKind && <AlbumIntro key={`intro-${rec.id}`} cover={rec.cover} intro={introKind} />}
                 <span className="absolute top-1/2 left-1/2 size-[3%] -translate-1/2 rounded-full bg-[#d8d6cf]" />
               </span>
               {/* Light stays put while the record turns. */}
