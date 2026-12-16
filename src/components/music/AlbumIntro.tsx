@@ -3,17 +3,16 @@
 import type { CSSProperties } from "react";
 
 /**
- * The moment a record goes on: its cover fills the disc, plays an intro in the album's own style,
- * then shrinks into the centre label. Only a couple of albums have one (see INTROS). Everything
- * moves by transform and opacity alone (filters and clips stay still) so it runs on the GPU.
- * Styles live in globals.css under "Album intros"; hidden under reduced motion.
+ * A short animation in the record's centre label, in the album's own style, played while it spins.
+ * Only some albums have one (see INTROS). Everything moves by transform and opacity alone (filters
+ * and clips stay still) so it runs on the GPU. Styles live in globals.css under "Album intros";
+ * hidden under reduced motion.
  */
-export type Intro = "glitch" | "sketch";
+export type Intro = "glitch";
 
 // Matched against the lower-cased album name, so Spotify's longer edition titles still hit.
 const INTROS: [string, Intro][] = [
   ["spider-verse", "glitch"],
-  ["hunting high and low", "sketch"],
 ];
 
 export function introFor(album: string): Intro | null {
@@ -39,7 +38,7 @@ export function AlbumIntro({ cover, intro, onDone }: { cover: string; intro: Int
 
   return (
     <span
-      className={`album-intro intro-${intro} pointer-events-none absolute inset-0 overflow-hidden rounded-full`}
+      className={`album-intro intro-${intro} pointer-events-none absolute top-1/2 left-1/2 size-[36%] -translate-1/2 overflow-hidden rounded-full`}
       onAnimationEnd={(e) => e.target === e.currentTarget && onDone()}
       aria-hidden
     >
@@ -56,14 +55,6 @@ export function AlbumIntro({ cover, intro, onDone }: { cover: string; intro: Int
             ),
           )}
           <span className="intro-layer intro-dots" />
-        </>
-      )}
-      {intro === "sketch" && (
-        <>
-          {img("intro-pencil")}
-          <span className="intro-layer intro-hatch" />
-          <span className="intro-layer intro-paper" />
-          {img("intro-color")}
         </>
       )}
     </span>

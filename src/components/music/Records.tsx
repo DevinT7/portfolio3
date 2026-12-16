@@ -6,7 +6,7 @@ import { loadSpotifyApi, type EmbedController } from "./spotifyEmbed";
 import { AlbumIntro, introFor } from "./AlbumIntro";
 
 const DROP_MS = 450; // without Spotify: arm lifts, record swaps, then the needle drops
-const INTRO_EVERY_MS = 15000;
+const INTRO_EVERY_MS = 10000;
 
 /**
  * A turntable and a crate. The crate holds one sleeve per album; pick one and the arm lifts, the
@@ -125,7 +125,7 @@ export function Records({ records }: { records: Track[] }) {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={rec.cover} alt="" className="absolute top-1/2 left-1/2 size-[36%] -translate-1/2 rounded-full object-cover" />
-                {/* The intro rides on the record, so it turns with it like a picture disc. */}
+                {/* The intro plays in the label, so it turns with the record. */}
                 {introRun > 0 && playing && introKind && (
                   <AlbumIntro key={`intro-${rec.id}-${introRun}`} cover={rec.cover} intro={introKind} onDone={() => setIntroRun(0)} />
                 )}
