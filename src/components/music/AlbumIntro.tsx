@@ -8,11 +8,12 @@ import type { CSSProperties } from "react";
  * and clips stay still) so it runs on the GPU. Styles live in globals.css under "Album intros";
  * hidden under reduced motion.
  */
-export type Intro = "glitch";
+export type Intro = "glitch" | "newsprint";
 
 // Matched against the lower-cased album name, so Spotify's longer edition titles still hit.
 const INTROS: [string, Intro][] = [
   ["spider-verse", "glitch"],
+  ["hunting high and low", "newsprint"],
 ];
 
 export function introFor(album: string): Intro | null {
@@ -53,6 +54,14 @@ export function AlbumIntro({ cover, intro }: { cover: string; intro: Intro }) {
             ),
           )}
         </>
+      )}
+      {intro === "newsprint" && (
+        // A page of newsprint: the cover printed as a halftone, then cream paper under the ink.
+        <span className="intro-layer news-page">
+          <span className="intro-layer news-print" style={{ "--cover": `url("${cover}")` } as CSSProperties} />
+          <span className="intro-layer news-paper" />
+          <span className="intro-layer news-shade" />
+        </span>
       )}
     </span>
   );

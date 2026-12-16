@@ -315,6 +315,40 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
   16.4%, 100% { transform: none; opacity: 0; }
 }
 
+/* Newsprint (Take on Me): the video happens inside a comic being read, sketched in pencil, until the
+   hero pulls her through into the real, full-colour world. So every 5s a newspaper print of the cover
+   spins in like a headline, holds, then the page turns away to the colour cover beneath. The print
+   is a true halftone: the cover multiplied with a dot screen, then pushed to pure ink by contrast.
+   Only the page's transform and opacity animate; the print underneath stays still. */
+.news-page {
+  transform-origin: 0 50%;
+  backface-visibility: hidden;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: news-page 5s infinite;
+}
+@keyframes news-page {
+  0% { opacity: 0; transform: perspective(420px) rotateY(0deg) rotate(-540deg) scale(0.12); animation-timing-function: cubic-bezier(0.15, 0.7, 0.25, 1); }
+  2% { opacity: 1; }
+  12% { transform: perspective(420px) rotateY(0deg) rotate(0deg) scale(1); }
+  22% { transform: perspective(420px) rotateY(0deg) rotate(0deg) scale(1); animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.3); }
+  31% { opacity: 1; transform: perspective(420px) rotateY(-89deg) rotate(0deg) scale(1); }
+  31.1%, 100% { opacity: 0; transform: perspective(420px) rotateY(-89deg) rotate(0deg) scale(1); }
+}
+.news-print {
+  background:
+    radial-gradient(circle, #000 0, #fff 2.3px) 0 0 / 4px 4px,
+    linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.3)),
+    var(--cover) center / cover;
+  background-blend-mode: multiply, screen, normal;
+  /* Brightness sets where ink starts: shadows print solid, highlights leave fine dots on paper. */
+  filter: grayscale(1) brightness(1.45) contrast(24);
+}
+.news-paper { background: #ebe3d0; mix-blend-mode: multiply; }
+/* The page darkens as it turns away from the light. */
+.news-shade { background: linear-gradient(90deg, rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.45)); opacity: 0; animation: news-shade 5s infinite; }
+@keyframes news-shade { 0%, 22% { opacity: 0; animation-timing-function: ease-in; } 31% { opacity: 1; } 31.1%, 100% { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) { .album-intro { display: none; } }
 
 /* Chapter heading rule (Chapter.tsx) draws across once the heading scrolls in. */
