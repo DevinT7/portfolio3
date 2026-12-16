@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Track } from "@/lib/spotify";
 import { loadSpotifyApi, type EmbedController } from "./spotifyEmbed";
 import { AlbumIntro, introFor } from "./AlbumIntro";
+import { SleeveStack } from "./SleeveStack";
 
 const DROP_MS = 450; // without Spotify: arm lifts, record swaps, then the needle drops
 
@@ -63,11 +64,12 @@ export function Records({ records }: { records: Track[] }) {
     };
   }, [first]);
 
-  const pick = (i: number) => {
+  // play: false just cues the record (a swipe through the stack while nothing is playing).
+  const pick = (i: number, play = true) => {
     window.clearTimeout(drop.current);
     const uri = records[i].uri;
     const p = player.current;
-    if (i === current) return p ? p.resume() : setPlaying(true);
+    if (i === current) return play && (p ? p.resume() : setPlaying(true));
     setCurrent(i);
     // Decode the cover now so the intro's first frame is ready when the music starts.
     const art = new Image();
@@ -76,8 +78,8 @@ export function Records({ records }: { records: Track[] }) {
     setPlaying(false); // the arm lifts; Spotify's playback update drops it again
     if (p && uri) {
       p.loadUri(uri);
-      p.play();
-    } else {
+      if (play) p.play();
+    } else if (play) {
       drop.current = window.setTimeout(() => setPlaying(true), DROP_MS);
     }
   };
@@ -89,10 +91,12 @@ export function Records({ records }: { records: Track[] }) {
 
   return (
     <div ref={root}>
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="grid gap-8 md:gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Turntable */}
-        <div className="rise lg:col-span-5" data-reveal>
-          <div className="turntable relative mx-auto aspect-square w-full max-w-[460px] rounded-[28px]">
+        {/* On phones the turntable shrinks into a now-playing row beside the title, with the player
+            under both; from md up they stack as before. */}
+        <div className="rise grid grid-cols-[minmax(0,42%)_1fr] items-center gap-x-5 gap-y-4 md:block lg:col-span-5" data-reveal>
+          <div className="turntable relative mx-auto aspect-square w-full max-w-[460px] rounded-[18px] md:rounded-[28px]">
             <div className="platter absolute rounded-full" style={{ left: "4%", top: "12%", width: "80%", height: "80%" }} />
             <button
               type="button"
@@ -141,8 +145,8 @@ export function Records({ records }: { records: Track[] }) {
             />
           </div>
 
-          <div className="mx-auto mt-5 max-w-[460px]" aria-live="polite">
-            <p className="display text-[clamp(1.5rem,3vw,2rem)]">{rec.title}</p>
+          <div className="min-w-0 md:mx-auto md:mt-5 md:max-w-[460px]" aria-live="polite">
+            <p className="display text-[clamp(1.35rem,3vw,2rem)]">{rec.title}</p>
             <p className="label mt-2 flex flex-wrap gap-x-3">
               <span>
                 {rec.artist} · {rec.year}
@@ -153,20 +157,29 @@ export function Records({ records }: { records: Track[] }) {
                 </a>
               )}
             </p>
-            {/* Spotify's player, driven by the turntable (see the effect above). */}
-            {/* Its space is held from the start, so the crate beside it doesn't jump when it loads. */}
-            <div
-              ref={host}
-              className={`overflow-hidden rounded-[12px] transition-opacity duration-500 ${first ? "mt-4 h-20" : "h-0"} ${live ? "opacity-100" : "opacity-0"}`}
-            />
           </div>
+          {/* Spotify's player, driven by the turntable (see the effect above). */}
+          {/* Its space is held from the start, so the crate beside it doesn't jump when it loads. */}
+          <div
+            ref={host}
+            className={`col-span-2 overflow-hidden rounded-[12px] transition-opacity duration-500 md:mx-auto md:max-w-[460px] ${first ? "h-20 md:mt-4" : "h-0"} ${live ? "opacity-100" : "opacity-0"}`}
+          />
         </div>
 
         {/* Crate. On wide screens it fills the turntable column's height exactly: each slot takes an
             equal share, the sleeve sits at the bottom of it and the record peeks out above. */}
-        <div className="relative lg:col-span-7">
+        <div className="rise md:hidden" data-reveal>
+          <SleeveStack
+            records={records}
+            current={current}
+            onPick={(i) => pick(i)}
+            onSwipe={(i) => pick(i, playing)}
+            onToggle={toggle}
+          />
+        </div>
+        <div className="relative hidden md:block lg:col-span-7">
           <ul
-            className="grid grid-cols-3 gap-x-3 gap-y-5 pt-3 sm:grid-cols-4 md:gap-x-4 lg:absolute lg:inset-0 lg:grid-rows-[repeat(var(--rows),1fr)] lg:gap-y-3 lg:pt-0"
+            className="grid grid-cols-4 gap-x-4 gap-y-5 pt-3 lg:absolute lg:inset-0 lg:grid-rows-[repeat(var(--rows),1fr)] lg:gap-y-3 lg:pt-0"
             style={{ "--rows": Math.ceil(records.length / 4) } as React.CSSProperties}
           >
             {records.map((r, i) => {
