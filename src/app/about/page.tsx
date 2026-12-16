@@ -37,7 +37,8 @@ export default function About() {
       </header>
       <SiteDock current="about" />
 
-      <main className="flex-1">
+      {/* The first chapter sits under the intro's own bottom padding, not a chapter gap on top of it. */}
+      <main className="flex-1 [&>section:first-child+section]:mt-0">
         <section className="grid gap-8 pt-10 pb-12 md:pt-16 md:pb-16 lg:grid-cols-12">
           <h1
             className="display rise text-[clamp(4rem,15.5vw,8rem)] lg:col-span-7 lg:text-[min(11vw,10.5rem)]"
