@@ -1,7 +1,7 @@
 import { site } from "@/content/site";
 
 const TZ = "America/Chicago";
-const WEEKS = 26;
+const WEEKS = 13; // three months
 const DAY = 86_400_000;
 const PAGES = 5; // per repo, 100 commits a page
 const key = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(d); // YYYY-MM-DD
@@ -38,7 +38,7 @@ async function commits(repo: string, since: string): Promise<Commit[] | null> {
 }
 
 /**
- * Live from GitHub (refreshed hourly on the server): six months as a strip of weekly squares, shaded by
+ * Live from GitHub (refreshed hourly on the server): three months as a strip of weekly squares, shaded by
  * how many commits you made that week, plus the last repo pushed to. Weeks rather than days, so a quiet
  * stretch reads as one light square instead of a row of empty ones. The public events feed lags and drops
  * pushes, so this reads recently pushed repos and their commits directly. Set GITHUB_TOKEN to lift the
@@ -86,7 +86,7 @@ export async function GithubActivity() {
       target="_blank"
       rel="noopener"
       className="group flex flex-wrap items-center gap-x-5 gap-y-3 outline-offset-4"
-      aria-label={`GitHub: ${total} commits in the last 6 months. Last push to ${repo} on ${short(new Date(last.pushed_at))}.`}
+      aria-label={`GitHub: ${total} commits in the last 3 months. Last push to ${repo} on ${short(new Date(last.pushed_at))}.`}
     >
       <span className="label text-fg">GitHub</span>
       <span className="flex gap-[2px] md:gap-[3px]" aria-hidden>
@@ -109,7 +109,7 @@ export async function GithubActivity() {
         ))}
       </span>
       <span className="label transition-colors group-hover:text-accent">
-        {total} commits · 6 mo · {repo}
+        {total} commits · 3 mo · {repo}
       </span>
     </a>
   );
