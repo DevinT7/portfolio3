@@ -5,6 +5,7 @@ import { NavOrigin } from "@/components/NavOrigin";
 import { PageTransition } from "@/components/PageTransition";
 import { SiteDock } from "@/components/SiteDock";
 import { Explore } from "@/components/Explore";
+import { Music } from "@/components/music/Music";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -57,6 +58,7 @@ export default function About() {
           </div>
         </section>
 
+        <Music />
         <Explore photos={photos} places={places} />
       </main>
 
