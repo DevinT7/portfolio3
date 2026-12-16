@@ -286,31 +286,33 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
   .vinyl.record-in { animation: none; }
   .sleeve-disc { transition: none; }
 }
-/* Album intros (music/AlbumIntro.tsx). Loops inside the record's centre label for as long as it
-   plays. Clipped to the label's circle so nothing spills onto the vinyl. Only transform and opacity
+/* Album intros (music/AlbumIntro.tsx). Plays inside the record's centre label, on a loop, for as long
+   as it plays. Clipped to the label's circle so nothing spills onto the vinyl. Only transform and opacity
    animate, on eased curves, so the GPU carries it and nothing holds a frame. */
 .album-intro { clip-path: circle(50%); contain: paint; }
 .intro-layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* Glitch (Spider-Verse): hue-shifted bands of the label jump sideways and settle, each on its own
-   offset so something is always moving, while a colour split keeps pulling back together. */
-.intro-split { mix-blend-mode: screen; will-change: transform, opacity; animation: split-a 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+/* Glitch (Spider-Verse): every 5s, hue-shifted bands of the label jump sideways and settle while a
+   colour split pulls back together; the rest of each cycle is the plain cover. The keyframe
+   percentages are of the 5s cycle: the burst itself takes about the first second. */
+.intro-split { mix-blend-mode: screen; opacity: 0; will-change: transform, opacity; animation: split-a 5s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
 .intro-split-a { filter: hue-rotate(-50deg) saturate(2.6); }
 .intro-split-b { filter: hue-rotate(150deg) saturate(2.6); animation-name: split-b; }
-@keyframes split-a { 0% { opacity: 0.8; transform: translate3d(-6%, 0, 0); } 60%, 100% { opacity: 0; transform: none; } }
-@keyframes split-b { 0% { opacity: 0.8; transform: translate3d(6%, 0, 0); } 60%, 100% { opacity: 0; transform: none; } }
+@keyframes split-a { 0% { opacity: 0.8; transform: translate3d(-6%, 0, 0); } 18%, 100% { opacity: 0; transform: none; } }
+@keyframes split-b { 0% { opacity: 0.8; transform: translate3d(6%, 0, 0); } 18%, 100% { opacity: 0; transform: none; } }
 .intro-band {
   clip-path: inset(var(--y) 0 calc(100% - var(--y) - var(--h)) 0);
   filter: hue-rotate(var(--hue)) saturate(1.8);
+  opacity: 0;
   will-change: transform, opacity;
-  animation: glitch-band 1.4s calc(var(--k) * -230ms) infinite;
+  animation: glitch-band 5s calc(var(--k) * 25ms) infinite;
 }
 @keyframes glitch-band {
   0% { transform: translate3d(var(--dx), 0, 0); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-  14% { transform: translate3d(calc(var(--dx) * -0.45), 0, 0); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-  27% { transform: translate3d(calc(var(--dx) * 0.2), 0, 0); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-  38% { transform: translate3d(calc(var(--dx) * -0.06), 0, 0); opacity: 1; }
-  50%, 100% { transform: none; opacity: 0; }
+  4.6% { transform: translate3d(calc(var(--dx) * -0.45), 0, 0); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  8.8% { transform: translate3d(calc(var(--dx) * 0.2), 0, 0); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  12.6% { transform: translate3d(calc(var(--dx) * -0.06), 0, 0); opacity: 1; }
+  16.4%, 100% { transform: none; opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) { .album-intro { display: none; } }

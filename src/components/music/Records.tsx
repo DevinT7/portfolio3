@@ -109,7 +109,7 @@ export function Records({ records }: { records: Track[] }) {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={rec.cover} alt="" className="absolute top-1/2 left-1/2 size-[36%] -translate-1/2 rounded-full object-cover" />
-                {/* Loops in the label while the music plays, turning with the record. */}
+                {/* Glitches in the label every 5s while the music plays, turning with the record. */}
                 {playing && introKind && <AlbumIntro key={`intro-${rec.id}`} cover={rec.cover} intro={introKind} />}
                 <span className="absolute top-1/2 left-1/2 size-[3%] -translate-1/2 rounded-full bg-[#d8d6cf]" />
               </span>
