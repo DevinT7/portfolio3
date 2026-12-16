@@ -8,12 +8,12 @@ import type { CSSProperties } from "react";
  * and clips stay still) so it runs on the GPU. Styles live in globals.css under "Album intros";
  * hidden under reduced motion.
  */
-export type Intro = "glitch" | "newsprint";
+export type Intro = "glitch" | "sketch";
 
 // Matched against the lower-cased album name, so Spotify's longer edition titles still hit.
 const INTROS: [string, Intro][] = [
   ["spider-verse", "glitch"],
-  ["hunting high and low", "newsprint"],
+  ["hunting high and low", "sketch"],
 ];
 
 export function introFor(album: string): Intro | null {
@@ -55,13 +55,19 @@ export function AlbumIntro({ cover, intro }: { cover: string; intro: Intro }) {
           )}
         </>
       )}
-      {intro === "newsprint" && (
-        // A page of newsprint: the cover printed as a halftone, then cream paper under the ink.
-        <span className="intro-layer news-page">
-          <span className="intro-layer news-print" style={{ "--cover": `url("${cover}")` } as CSSProperties} />
-          <span className="intro-layer news-paper" />
-          <span className="intro-layer news-shade" />
-        </span>
+      {intro === "sketch" && (
+        <>
+          {/* A pencil line sweeps across and redraws the cover as a sketch, then colour floods back. */}
+          <span className="intro-layer sketch-wipe">
+            <span className="intro-layer sketch-inner">
+              <span className="intro-layer sketch-paper" />
+              {img("sketch-pencil")}
+              <span className="intro-layer sketch-hatch" />
+            </span>
+            <span className="sketch-line" />
+          </span>
+          {img("sketch-color")}
+        </>
       )}
     </span>
   );

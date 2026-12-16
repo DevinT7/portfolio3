@@ -315,39 +315,52 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
   16.4%, 100% { transform: none; opacity: 0; }
 }
 
-/* Newsprint (Take on Me): the video happens inside a comic being read, sketched in pencil, until the
-   hero pulls her through into the real, full-colour world. So every 5s a newspaper print of the cover
-   spins in like a headline, holds, then the page turns away to the colour cover beneath. The print
-   is a true halftone: the cover multiplied with a dot screen, then pushed to pure ink by contrast.
-   Only the page's transform and opacity animate; the print underneath stays still. */
-.news-page {
-  transform-origin: 0 50%;
-  backface-visibility: hidden;
+/* Sketch (Take on Me): after the video's pencil-drawn comic world. Every 5s a pencil line sweeps
+   across the label and redraws the cover as a hatched sketch, then colour floods back out from the
+   faces; the rest of each cycle is the plain cover. Percentages are of the 5s cycle. The wipe is a
+   window sliding in while its contents slide the other way, so it is all transforms. */
+.sketch-wipe {
+  overflow: hidden;
   opacity: 0;
   will-change: transform, opacity;
-  animation: news-page 5s infinite;
+  animation: sketch-wipe 5s infinite;
 }
-@keyframes news-page {
-  0% { opacity: 0; transform: perspective(420px) rotateY(0deg) rotate(-540deg) scale(0.12); animation-timing-function: cubic-bezier(0.15, 0.7, 0.25, 1); }
-  2% { opacity: 1; }
-  12% { transform: perspective(420px) rotateY(0deg) rotate(0deg) scale(1); }
-  22% { transform: perspective(420px) rotateY(0deg) rotate(0deg) scale(1); animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.3); }
-  31% { opacity: 1; transform: perspective(420px) rotateY(-89deg) rotate(0deg) scale(1); }
-  31.1%, 100% { opacity: 0; transform: perspective(420px) rotateY(-89deg) rotate(0deg) scale(1); }
+@keyframes sketch-wipe {
+  0% { opacity: 1; transform: translate3d(-101%, 0, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  11% { transform: none; }
+  24% { opacity: 1; transform: none; }
+  24.1%, 100% { opacity: 0; transform: none; }
 }
-.news-print {
-  background:
-    radial-gradient(circle, #000 0, #fff 2.3px) 0 0 / 4px 4px,
-    linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.3)),
-    var(--cover) center / cover;
-  background-blend-mode: multiply, screen, normal;
-  /* Brightness sets where ink starts: shadows print solid, highlights leave fine dots on paper. */
-  filter: grayscale(1) brightness(1.45) contrast(24);
+.sketch-inner { will-change: transform; animation: sketch-counter 5s infinite; }
+@keyframes sketch-counter {
+  0% { transform: translate3d(101%, 0, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  11%, 100% { transform: none; }
 }
-.news-paper { background: #ebe3d0; mix-blend-mode: multiply; }
-/* The page darkens as it turns away from the light. */
-.news-shade { background: linear-gradient(90deg, rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.45)); opacity: 0; animation: news-shade 5s infinite; }
-@keyframes news-shade { 0%, 22% { opacity: 0; animation-timing-function: ease-in; } 31% { opacity: 1; } 31.1%, 100% { opacity: 0; } }
+.sketch-paper { background: #f4f1ea; }
+.sketch-pencil { filter: grayscale(1) contrast(2.4) brightness(1.2); mix-blend-mode: multiply; }
+.sketch-hatch {
+  background: repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.2) 0 1px, transparent 1px 4px);
+  mix-blend-mode: multiply;
+  animation: sketch-hatch 5s infinite;
+}
+@keyframes sketch-hatch { 0%, 11% { opacity: 1; animation-timing-function: ease-out; } 17%, 100% { opacity: 0; } }
+/* The pencil: a soft graphite edge riding the front of the wipe. */
+.sketch-line {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(90deg, transparent, rgb(40 40 40 / 0.75));
+  animation: sketch-line 5s infinite;
+}
+@keyframes sketch-line { 0%, 9% { opacity: 1; } 12%, 100% { opacity: 0; } }
+.sketch-color { clip-path: circle(0% at 40% 45%); animation: sketch-color 5s infinite; }
+@keyframes sketch-color {
+  0%, 12% { clip-path: circle(0% at 40% 45%); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+  24% { clip-path: circle(75% at 40% 45%); }
+  24.1%, 100% { clip-path: circle(0% at 40% 45%); }
+}
 
 @media (prefers-reduced-motion: reduce) { .album-intro { display: none; } }
 
