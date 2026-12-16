@@ -40,7 +40,7 @@ export default function About() {
       {/* The first chapter sits under the heading's own bottom padding, not a chapter gap on top of it. */}
       <main className="flex-1 [&>section:first-child+section]:mt-0">
         <section className="pt-10 pb-12 md:pt-16 md:pb-16">
-          <h1 className="display rise text-[clamp(4rem,15.5vw,8rem)] lg:text-[min(11vw,10.5rem)]" data-reveal>
+          <h1 className="display rise text-[clamp(3rem,6.5vw,5rem)]" data-reveal>
             About
           </h1>
         </section>
