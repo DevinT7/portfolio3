@@ -6,6 +6,7 @@ import { loadSpotifyApi, type EmbedController } from "./spotifyEmbed";
 import { AlbumIntro, introFor } from "./AlbumIntro";
 
 const DROP_MS = 450; // without Spotify: arm lifts, record swaps, then the needle drops
+const INTRO_EVERY_MS = 15000;
 
 /**
  * A turntable and a crate. The crate holds one sleeve per album; pick one and the arm lifts, the
@@ -21,7 +22,7 @@ export function Records({ records }: { records: Track[] }) {
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [live, setLive] = useState(false); // Spotify embed ready
-  const [intro, setIntro] = useState(false); // the album intro plays each time a new record goes on
+  const [introRun, setIntroRun] = useState(0); // bumps each time the album intro should play; 0 = none
   const root = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<EmbedController | null>(null);
@@ -70,7 +71,11 @@ export function Records({ records }: { records: Track[] }) {
     const p = player.current;
     if (i === current) return p ? p.resume() : setPlaying(true);
     setCurrent(i);
-    setIntro(introFor(records[i].album) !== null);
+    setIntroRun(0);
+    // Decode the cover now so the intro's first frame is ready when the music starts.
+    const art = new Image();
+    art.src = records[i].cover;
+    art.decode().catch(() => {});
     setPlaying(false); // the arm lifts; Spotify's playback update drops it again
     if (p && uri) {
       p.loadUri(uri);
@@ -84,6 +89,19 @@ export function Records({ records }: { records: Track[] }) {
 
   const rec = records[current];
   const introKind = introFor(rec.album);
+
+  // The intro plays once the music is actually going, then again every INTRO_EVERY_MS while it keeps
+  // playing, like Spotify's looping canvases. Pausing cuts it.
+  useEffect(() => {
+    if (!playing || !introKind) return;
+    const run = () => setIntroRun((n) => n + 1);
+    const start = window.setTimeout(run, 0);
+    const loop = window.setInterval(run, INTRO_EVERY_MS);
+    return () => {
+      window.clearTimeout(start);
+      window.clearInterval(loop);
+    };
+  }, [playing, introKind]);
 
   return (
     <div ref={root}>
@@ -111,8 +129,8 @@ export function Records({ records }: { records: Track[] }) {
               </span>
               {/* Light stays put while the record turns. */}
               <span className="vinyl-sheen pointer-events-none absolute inset-0 rounded-full" />
-              {intro && introKind && (
-                <AlbumIntro key={`intro-${rec.id}`} cover={rec.cover} intro={introKind} onDone={() => setIntro(false)} />
+              {introRun > 0 && playing && introKind && (
+                <AlbumIntro key={`intro-${rec.id}-${introRun}`} cover={rec.cover} intro={introKind} onDone={() => setIntroRun(0)} />
               )}
             </button>
 
