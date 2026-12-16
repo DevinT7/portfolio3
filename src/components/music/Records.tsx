@@ -125,13 +125,14 @@ export function Records({ records }: { records: Track[] }) {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={rec.cover} alt="" className="absolute top-1/2 left-1/2 size-[36%] -translate-1/2 rounded-full object-cover" />
+                {/* The intro rides on the record, so it turns with it like a picture disc. */}
+                {introRun > 0 && playing && introKind && (
+                  <AlbumIntro key={`intro-${rec.id}-${introRun}`} cover={rec.cover} intro={introKind} onDone={() => setIntroRun(0)} />
+                )}
                 <span className="absolute top-1/2 left-1/2 size-[3%] -translate-1/2 rounded-full bg-[#d8d6cf]" />
               </span>
               {/* Light stays put while the record turns. */}
               <span className="vinyl-sheen pointer-events-none absolute inset-0 rounded-full" />
-              {introRun > 0 && playing && introKind && (
-                <AlbumIntro key={`intro-${rec.id}-${introRun}`} cover={rec.cover} intro={introKind} onDone={() => setIntroRun(0)} />
-              )}
             </button>
 
             {/* Tonearm: pivot top right; swings 22° onto the record. */}
