@@ -287,125 +287,74 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
   .sleeve-disc { transition: none; }
 }
 /* Album intros (music/AlbumIntro.tsx). The cover fills the disc, plays its album's intro, then
-   shrinks into the centre label (36% of the disc) and hands over to it. ~1.6s in all. */
-.album-intro { animation: intro-out 1.6s var(--ease-out) both; }
+   shrinks into the centre label (36% of the disc). Only transform and opacity animate (plus one
+   clip-path), with eased curves throughout, so the GPU carries it and nothing holds a frame. */
+.album-intro {
+  --intro-dur: 1.8s;
+  animation: intro-out var(--intro-dur) both;
+  will-change: transform, opacity;
+  contain: paint;
+}
+.intro-layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 @keyframes intro-out {
-  0% { opacity: 0; scale: 1.04; }
-  6% { opacity: 1; scale: 1; }
-  68% { scale: 1; }
-  96% { scale: 0.36; opacity: 1; }
-  100% { scale: 0.36; opacity: 0; }
+  0% { opacity: 0; transform: scale(1.03); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  5% { opacity: 1; transform: scale(1); }
+  62% { transform: scale(1); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  94% { opacity: 1; transform: scale(0.36); }
+  100% { opacity: 0; transform: scale(0.36); }
 }
-@keyframes intro-fade { to { opacity: 0; } }
 
-/* Glitch (Spider-Verse): bands of the cover jump sideways and through the hues, then lock in. */
+/* Glitch (Spider-Verse): hue-shifted bands of the cover jump sideways and settle, a colour split
+   pulls back together and a halftone flash fades, then the cover locks in. */
 .intro-glitch { background: #000; }
-.intro-glitch .intro-base { animation: glitch-base 1.1s steps(1) both; }
-@keyframes glitch-base {
-  0% { opacity: 0; }
-  12% { opacity: 0.9; filter: hue-rotate(90deg) saturate(2) contrast(1.3); translate: 0 0; }
-  30% { filter: hue-rotate(-70deg) saturate(2) contrast(1.3); translate: 2% 0; }
-  45% { filter: hue-rotate(40deg) saturate(1.6); translate: -1.5% 0; }
-  60%, 100% { opacity: 1; filter: none; translate: 0 0; }
-}
+.intro-glitch .intro-base { opacity: 0; animation: glitch-in 0.6s 0.15s cubic-bezier(0.3, 0, 0.2, 1) forwards; }
+@keyframes glitch-in { to { opacity: 1; } }
+.intro-split { mix-blend-mode: screen; will-change: transform, opacity; animation: split-a 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.intro-split-a { filter: hue-rotate(-50deg) saturate(2.6); }
+.intro-split-b { filter: hue-rotate(150deg) saturate(2.6); animation-name: split-b; }
+@keyframes split-a { from { opacity: 0.8; transform: translate3d(-6%, 0, 0); } to { opacity: 0; transform: none; } }
+@keyframes split-b { from { opacity: 0.8; transform: translate3d(6%, 0, 0); } to { opacity: 0; transform: none; } }
 .intro-band {
   clip-path: inset(var(--y) 0 calc(100% - var(--y) - var(--h)) 0);
-  animation: glitch-band 0.9s steps(1) both;
-  animation-delay: calc(var(--k) * 20ms);
+  filter: hue-rotate(var(--hue)) saturate(1.8);
+  will-change: transform, opacity;
+  animation: glitch-band 1.05s calc(var(--k) * 25ms) both;
 }
 @keyframes glitch-band {
-  0% { translate: var(--dx) 0; filter: hue-rotate(120deg) saturate(2.4); }
-  18% { translate: calc(var(--dx) * -0.7) 0; filter: hue-rotate(-90deg) saturate(2.4) drop-shadow(3px 0 #ff2a6d); }
-  34% { translate: calc(var(--dx) * 0.45) 0; filter: hue-rotate(200deg) saturate(2); }
-  50% { translate: calc(var(--dx) * -0.2) 0; filter: saturate(1.6); }
-  64%, 100% { translate: 0 0; opacity: 0; }
+  0% { transform: translate3d(var(--dx), 0, 0); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  22% { transform: translate3d(calc(var(--dx) * -0.45), 0, 0); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  42% { transform: translate3d(calc(var(--dx) * 0.2), 0, 0); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  60% { transform: translate3d(calc(var(--dx) * -0.06), 0, 0); opacity: 1; }
+  78%, 100% { transform: none; opacity: 0; }
 }
+.intro-dots {
+  background: radial-gradient(circle, rgb(255 60 170 / 0.6) 0 1.2px, transparent 1.7px) 0 0 / 7px 7px;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  animation: dots 0.9s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+@keyframes dots { 0% { opacity: 0; transform: scale(1.12); } 25% { opacity: 0.9; } 100% { opacity: 0; transform: scale(1); } }
 
-/* Neon (After Hours): flickers on like a sign, with a red glow around the disc. */
-.album-intro.intro-neon { animation: intro-out 1.6s var(--ease-out) both, neon-glow 1.6s steps(1) both; }
-@keyframes neon-glow {
-  0%, 12%, 24% { box-shadow: none; }
-  8%, 20%, 34% { box-shadow: 0 0 0 2px #ff3b3b, 0 0 32px 8px rgb(255 40 40 / 0.65); }
-  60% { box-shadow: 0 0 0 1px #ff3b3b, 0 0 18px 4px rgb(255 40 40 / 0.4); }
-  90%, 100% { box-shadow: none; }
-}
-.intro-neon { background: #000; }
-.intro-neon .intro-base { animation: neon-flicker 1.1s steps(1) both; }
-@keyframes neon-flicker {
-  0% { filter: brightness(0); }
-  8% { filter: brightness(1.8) saturate(1.6); }
-  12% { filter: brightness(0.1); }
-  20% { filter: brightness(1.5) saturate(1.5); }
-  24% { filter: brightness(0.25); }
-  34% { filter: brightness(1.3) saturate(1.4); }
-  60%, 100% { filter: none; }
-}
-
-/* Sketch (Take on Me): drawn in pencil, then the colour floods in. */
-.intro-sketch { background: #f4f1ea; }
-.intro-sketch .intro-base {
-  filter: grayscale(1) contrast(2.6) brightness(1.25);
-  mix-blend-mode: multiply;
-  animation: sketch-draw 0.5s var(--ease-out) both;
-}
-@keyframes sketch-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* Sketch (Take on Me): a pencil line sweeps across and draws the cover, the hatching lifts, and
+   colour floods out from the faces. */
+.intro-sketch { --intro-dur: 1.9s; background: #f4f1ea; }
+.intro-pencil { filter: grayscale(1) contrast(2.4) brightness(1.2); mix-blend-mode: multiply; }
 .intro-hatch {
-  background: repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 5px);
+  background: repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.2) 0 1px, transparent 1px 5px);
   mix-blend-mode: multiply;
-  animation: intro-fade 0.4s 0.6s both;
+  animation: hatch-out 0.3s 0.55s ease-out both;
 }
-.intro-color { clip-path: circle(0% at 40% 45%); animation: sketch-color 0.6s 0.5s var(--ease-out) both; }
-@keyframes sketch-color { to { clip-path: circle(75% at 40% 45%); } }
+@keyframes hatch-out { to { opacity: 0; } }
+.intro-paper {
+  /* The leading edge is the pencil; the rest is blank paper still to be drawn. */
+  background: linear-gradient(90deg, rgb(30 30 30 / 0.65) 0 0.5%, rgb(30 30 30 / 0.15) 1.4%, #f4f1ea 2.2%);
+  will-change: transform;
+  animation: paper-off 0.6s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+@keyframes paper-off { from { transform: none; } to { transform: translate3d(102%, 0, 0); } }
+.intro-color { clip-path: circle(0% at 40% 45%); animation: color-in 0.6s 0.6s cubic-bezier(0.3, 0, 0.2, 1) forwards; }
+@keyframes color-in { to { clip-path: circle(75% at 40% 45%); } }
 
-/* Disco (MJ, Wham!, Whitney): light pulses, beams sweep and sparkles catch. */
-.intro-disco { background: #000; }
-.intro-disco .intro-base { animation: disco-pulse 1.1s both; }
-@keyframes disco-pulse {
-  0% { opacity: 0; filter: brightness(2); }
-  15% { opacity: 1; filter: brightness(0.7); }
-  30% { filter: brightness(1.4) saturate(1.3); }
-  45% { filter: brightness(0.8); }
-  60% { filter: brightness(1.25) saturate(1.2); }
-  100% { filter: none; }
-}
-.intro-beams {
-  background: repeating-conic-gradient(rgb(255 255 255 / 0.35) 0 4deg, transparent 4deg 24deg);
-  mix-blend-mode: screen;
-  -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%);
-  mask: radial-gradient(circle, #000 20%, transparent 70%);
-  animation: disco-beams 1.1s linear both;
-}
-@keyframes disco-beams { 0% { rotate: 0deg; opacity: 0; } 15% { opacity: 1; } 70% { opacity: 0.8; } 100% { rotate: 70deg; opacity: 0; } }
-.intro-sparkle {
-  background:
-    radial-gradient(circle at 20% 30%, #fff 0 1.2%, transparent 1.6%),
-    radial-gradient(circle at 72% 22%, #fff 0 1%, transparent 1.4%),
-    radial-gradient(circle at 60% 70%, #fff 0 1.4%, transparent 1.8%),
-    radial-gradient(circle at 32% 78%, #fff 0 0.9%, transparent 1.3%),
-    radial-gradient(circle at 85% 55%, #fff 0 1.1%, transparent 1.5%);
-  mix-blend-mode: screen;
-  animation: sparkle 0.9s steps(1) both;
-}
-@keyframes sparkle {
-  0% { opacity: 0; }
-  12%, 36%, 62% { opacity: 1; }
-  24% { opacity: 0.2; }
-  50% { opacity: 0.3; }
-  80%, 100% { opacity: 0; }
-}
-
-/* Haze (everything else): a soft, over-bright blur that comes into focus. */
-.intro-haze .intro-base { animation: haze-focus 1.1s var(--ease-out) both; }
-@keyframes haze-focus {
-  0% { opacity: 0; filter: blur(16px) saturate(1.8) brightness(1.3); scale: 1.18; }
-  25% { opacity: 1; }
-  100% { opacity: 1; filter: none; scale: 1; }
-}
-.intro-bloom {
-  background: radial-gradient(circle at 50% 40%, rgb(255 255 255 / 0.7), transparent 65%);
-  mix-blend-mode: soft-light;
-  animation: intro-fade 1s both;
-}
 @media (prefers-reduced-motion: reduce) { .album-intro { display: none; } }
 
 /* Chapter heading rule (Chapter.tsx) draws across once the heading scrolls in. */
