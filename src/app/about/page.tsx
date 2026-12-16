@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function About() {
-  const { line, interests, places, photos } = site.about;
+  const { places, photos } = site.about;
 
   return (
     <PageTransition>
@@ -37,27 +37,12 @@ export default function About() {
       </header>
       <SiteDock current="about" />
 
-      {/* The first chapter sits under the intro's own bottom padding, not a chapter gap on top of it. */}
+      {/* The first chapter sits under the heading's own bottom padding, not a chapter gap on top of it. */}
       <main className="flex-1 [&>section:first-child+section]:mt-0">
-        <section className="grid gap-8 pt-10 pb-12 md:pt-16 md:pb-16 lg:grid-cols-12">
-          <h1
-            className="display rise text-[clamp(4rem,15.5vw,8rem)] lg:col-span-7 lg:text-[min(11vw,10.5rem)]"
-            data-reveal
-          >
+        <section className="pt-10 pb-12 md:pt-16 md:pb-16">
+          <h1 className="display rise text-[clamp(4rem,15.5vw,8rem)] lg:text-[min(11vw,10.5rem)]" data-reveal>
             About
           </h1>
-          <div
-            className="rise flex flex-col justify-end gap-6 lg:col-span-5"
-            data-reveal
-            style={{ "--d": "150ms" } as React.CSSProperties}
-          >
-            <p className="text-lg">{line}</p>
-            <ul className="display flex flex-wrap gap-x-5 gap-y-1 text-[clamp(1.75rem,4vw,2.5rem)]">
-              {interests.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </div>
         </section>
 
         <Music />

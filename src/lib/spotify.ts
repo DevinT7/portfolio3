@@ -91,8 +91,8 @@ const topClean = unstable_cache(
  * are set. All are clean tracks.
  */
 /**
- * Your recent clean plays, then the 80s picks (Spotify marks none of them explicit), shown until
- * the live keys are set. Columns: track id, title, artist, album, album id, year, cover image id.
+ * Your recent clean plays, then your picks (Spotify marks none of them explicit), shown until the
+ * live keys are set. Columns: track id, title, artist, album, album id, year, cover image id.
  */
 const SNAPSHOT: Track[] = [
   ["5hXEcqQhEjfZdbIZLO8mf2", "Everything She Wants", "Wham!", "Make It Big", "02f3y3NTsddjdUMoNiBppI", 1984, "a2fc41b0dd6ce4f0d16a4c46"],
@@ -100,11 +100,12 @@ const SNAPSHOT: Track[] = [
   ["1CgmY8fVN7kstVDZmsdM5k", "P.Y.T. (Pretty Young Thing)", "Michael Jackson", "Thriller", "2ANVost0y2y52ema1E9xAZ", 1982, "32a7d87248d1b75463483df5"],
   ["1HibhNhwk2tljwC4BGGLXV", "I Can't Help It", "Michael Jackson", "Off the Wall", "2ZytN2cY4Zjrr9ukb2rqTP", 1979, "2b74bf21c7e4f56758610949"],
   ["2WfaOiMkCvy7F5fcp2zZ8L", "Take on Me", "a-ha", "Hunting High and Low", "Hunting High and Low", 1985, "e8dd4db47e7177c63b0b7d53"],
-  ["2374M0fQpWi3dLnB54qaLX", "Africa", "Toto", "Toto IV", "Toto IV", 1982, "ebd6d20c0082524244ef83df"],
+  ["0VjIjW4GlUZAMYd2vXMi3b", "Blinding Lights", "The Weeknd", "After Hours", "4yP0hdKOZPNshxUOjY0cZj", 2020, "8863bc11d2aa12b54f5aeb36"],
   ["7J1uxwnxfQLu4APicE5Rnj", "Billie Jean", "Michael Jackson", "Thriller", "2ANVost0y2y52ema1E9xAZ", 1982, "32a7d87248d1b75463483df5"],
   ["1PtQJZVZIdWIYdARpZRDFO", "Running Up That Hill", "Kate Bush", "Hounds of Love", "Hounds of Love", 1985, "ad08f4b38efbff0c0da0f252"],
   ["2tUBqZG2AbRi7Q0BIrVrEj", "I Wanna Dance with Somebody", "Whitney Houston", "Whitney", "Whitney", 1987, "a520a167a62d5548cdb53101"],
-  ["4o6BgsqLIBViaGVbx5rbRk", "You Make My Dreams", "Daryl Hall & John Oates", "Voices", "Voices", 1980, "fe1a9aa59e3c6189a09ae37a"],
+  ["0AAMnNeIc6CdnfNU85GwCH", "Self Love", "Metro Boomin & Coi Leray", "Across the Spider-Verse", "1bwbZJ6khPJyVpOaqgKsoZ", 2023, "6ed9aef791159496b286179f"],
+  ["2aSC2xhRxOLiiZZVjhbylH", "Hold On, We're Going Home", "Drake & Majid Jordan", "Nothing Was The Same", "1XslIirSxfAhhxRdn4Li9t", 2013, "a90d170c61fb7d063d47161d"],
   ["1prZ0pr6XoRCxcrC3MCL0M", "Everywhere", "Fleetwood Mac", "Greatest Hits", "Greatest Hits", 1988, "eb832efe061888ee7ef10456"],
   ["0ofHAoxe9vBkTCp2UQIavz", "Dreams", "Fleetwood Mac", "Rumours", "Rumours", 1977, "e52a59a28efa4773dd2bfe1b"],
 ].map(([id, title, artist, album, albumId, year, img]) => ({
