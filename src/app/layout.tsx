@@ -80,6 +80,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Presence />
         <Spidey />
+        {/* Halftone for light in the verse (globals.css, "No glow"): the element paints soft dots
+            multiplied by a falloff in black and white; this turns brightness into crisp dots in the
+            accent, so they come out big where the light is strong and shrink to nothing at the edge. */}
+        <svg width="0" height="0" aria-hidden className="absolute">
+          <filter id="ink-dots" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="luminanceToAlpha" result="lum" />
+            <feComponentTransfer in="lum" result="dots">
+              <feFuncA type="linear" slope="24" intercept="-11" />
+            </feComponentTransfer>
+            <feFlood className="ink-dots-ink" result="ink" />
+            <feComposite in="ink" in2="dots" operator="in" />
+          </filter>
+        </svg>
       </body>
     </html>
   );

@@ -11,8 +11,9 @@ import { toggleVerse } from "./VerseToggle";
  * bounces. Styles: globals.css, "Spidey". Sits outside #page, so the glitch's page copies skip him.
  *
  * He also keeps an eye on things: his head turns toward the cursor when it comes near, he sits up
- * with a "!" when a project opens, and after 30s with nothing happening he dozes off (z z z) until
- * the next move, scroll or key.
+ * when a project opens with his spider-sense going off (wiggly lines around his head, as in the
+ * comics and the films), and after 30s with nothing happening he dozes off (z z z) until the next
+ * move, scroll or key.
  */
 const SLEEP_AFTER = 30_000;
 const LOOK_RANGE = 260;
@@ -38,6 +39,25 @@ const d = ([c1, c2]: [P, P]) => `M${A} C${c1} ${c2} ${B}`;
 // Cross threads tie the strands together, like the mesh of a net.
 const TIES = [0.2, 0.32, 0.44, 0.56, 0.68, 0.8].map((t) => STRANDS.map((s) => at(s, t)));
 
+// Spider-sense: wiggly lines fanned around his head, in the figure's own drawing (head centre 20,9.5;
+// up is -y). Each line is drawn twice with its wave flipped, and the two swap back and forth so the
+// lines boil, like hand-drawn lines redrawn every few frames.
+const HEAD: P = [20, 9.5];
+const SENSE = [-162, -132, -104, -76, -48, -18].map((deg, i) => {
+  const a = (deg * Math.PI) / 180;
+  const [ux, uy] = [Math.cos(a), Math.sin(a)];
+  const [nx, ny] = [-uy, ux];
+  const r0 = 11 + (i % 2) * 1.2;
+  const len = i % 2 ? 6 : 7.5;
+  const wave = (amp: number) => {
+    const pt = (r: number, o: number) => `${(HEAD[0] + ux * r + nx * o).toFixed(2)},${(HEAD[1] + uy * r + ny * o).toFixed(2)}`;
+    let d = `M${pt(r0, 0)}`;
+    for (let k = 0; k < 3; k++) d += ` Q${pt(r0 + ((k + 0.5) * len) / 3, k % 2 ? -amp : amp)} ${pt(r0 + ((k + 1) * len) / 3, 0)}`;
+    return d;
+  };
+  return [wave(1.3), wave(-1.3)];
+});
+
 // He lies in the deepest stretch of the middle strand, his back along it, head up the slope.
 const SEAT = 0.44;
 const [sx, sy] = at(STRANDS[1], SEAT);
@@ -58,11 +78,23 @@ export function Spidey() {
     const el = root.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Sit up while a project panel is open (the panel follows the URL hash).
+    // Sit up while a project panel is open (the panel follows the URL hash). If his corner has scrolled
+    // away, the hammock drops into the top-left of the screen so the reaction is seen, then rises back
+    // out when the panel closes. Only on wide screens, where the panel leaves that corner free.
+    const wide = matchMedia("(min-width: 768px)");
+    let lift = 0;
     const sync = () => {
       const id = decodeURIComponent(location.hash.slice(1));
       const open = !!id && !!document.querySelector(`ul a[href="#${CSS.escape(id)}"]`);
       el.classList.toggle("alert", open);
+      clearTimeout(lift);
+      if (open) {
+        el.classList.remove("lift");
+        if (wide.matches && scrollY > el.offsetHeight) el.classList.add("drop");
+      } else if (el.classList.contains("drop")) {
+        el.classList.add("lift");
+        lift = window.setTimeout(() => el.classList.remove("drop", "lift"), 350);
+      }
     };
     sync();
     addEventListener("hashchange", sync);
@@ -105,6 +137,7 @@ export function Spidey() {
       removeEventListener("scroll", wake);
       removeEventListener("keydown", wake);
       clearTimeout(nap);
+      clearTimeout(lift);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -144,7 +177,6 @@ export function Spidey() {
               stroke="#ffe45c"
               strokeWidth="3"
             />
-            <text className="spidey-bang" x="10" y="-14" textAnchor="middle" fill="#e2283b" stroke="#141218" strokeWidth="0.8" fontSize="16" fontWeight="800">!</text>
             <g className="spidey-zzz" fill="currentColor" fontFamily="var(--font-mono)" fontWeight="600">
               <text x="10" y="-12" fontSize="7">z</text>
               <text x="15" y="-19" fontSize="8.5">z</text>
@@ -164,6 +196,14 @@ export function Spidey() {
               <path d="M12 17.5h16l-2.5 15h-11z" fill="#2546d8" />
               <path d="M15 17.5h10l-1.6 15h-6.8z" fill="#e2283b" />
               <path d="M20 21.5v6M17.6 22.6l4.8 3.8M22.4 22.6l-4.8 3.8" strokeWidth="0.9" />
+              <g className="spidey-sense" fill="none" strokeWidth="1.5" strokeLinecap="round">
+                {SENSE.map(([a, b], i) => (
+                  <g key={i} style={{ "--i": i } as React.CSSProperties}>
+                    <path d={a} pathLength={1} />
+                    <path d={b} pathLength={1} />
+                  </g>
+                ))}
+              </g>
               <g className="spidey-head">
                 <ellipse cx="20" cy="9.5" rx="7.2" ry="8.2" fill="#e2283b" />
                 <path d="M20 1.3v16.4M12.9 9.5h14.2M15 3.6l10 11.8M25 3.6 15 15.4" strokeWidth="0.45" opacity="0.6" />

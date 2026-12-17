@@ -454,10 +454,30 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
   background: radial-gradient(ellipse at center, var(--bg) 35%, transparent 85%);
   pointer-events: none;
 }
-/* Off-register red/blue on the big type, like a misaligned print run. */
+/* Off-register red/blue on the big type, like a misaligned print run. In the films a colour split
+   stands in for depth of field: what's in focus is in register, the rest drifts apart. So the split
+   is a multiplier, --mis (0 = in register, 1 = the plain misprint), worked out from:
+   --focus  how far the type sits from the middle of the screen (scroll-driven, below)
+   --push   extra drift for work rows you aren't pointing at
+   --hold   0 on the row you are pointing at, which snaps it into register
+   --jolt   the 5s misprint glitch, which kicks even in-focus type
+   All registered so they can animate and transition. Without scroll-driven animations --focus stays
+   1 and the type keeps its plain misprint. */
+@property --focus { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --jolt { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --push { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --hold { syntax: "<number>"; inherits: true; initial-value: 1; }
 :root[data-verse] :is(h1, h2, .display) {
-  text-shadow: 0.045em 0.02em 0 var(--misprint-a), -0.04em -0.015em 0 var(--misprint-b);
+  --mis: calc((var(--focus) + var(--push)) * var(--hold) + var(--jolt));
+  text-shadow:
+    calc(var(--mis) * 0.045em) calc(var(--mis) * 0.02em) 0 var(--misprint-a),
+    calc(var(--mis) * -0.04em) calc(var(--mis) * -0.015em) 0 var(--misprint-b);
+  transition: --push 0.45s var(--ease-out), --hold 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
+/* Pointing at a work row pulls focus to it: it snaps into register (with a little overshoot, like a
+   focus pull) while the other rows slide further out. */
+:root[data-verse] ul:has(> li > a:is(:hover, :focus-visible)) > li > a:not(:hover, :focus-visible) .display { --push: 1.4; }
+:root[data-verse] ul > li > a:is(:hover, :focus-visible) .display { --hold: 0; }
 /* Ink outlines on pictures. */
 :root[data-verse] main img:not(.intro-layer) {
   outline: 2.5px solid var(--fg);
@@ -520,13 +540,26 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
 }
 
 /* While in the verse, the big type keeps glitching on the record's 5s beat: the misprint cuts
-   apart and back in a few hard frames, then sits still for the rest of the cycle. */
+   apart and back in a few hard frames (a wider split, then the plates swapped), then sits still for
+   the rest of the cycle. */
 :where(:root[data-verse]) :where(h1, h2, .display) { animation: verse-misprint 5s 1.2s step-end infinite; }
 @keyframes verse-misprint {
-  0%, 6%, 100% { text-shadow: 0.045em 0.02em 0 var(--misprint-a), -0.04em -0.015em 0 var(--misprint-b); }
-  1.5% { text-shadow: 0.09em 0 0 var(--misprint-a), -0.08em 0 0 var(--misprint-b); }
-  3% { text-shadow: -0.05em 0.02em 0 var(--misprint-b), 0.05em -0.02em 0 var(--misprint-a); }
-  4.5% { text-shadow: 0.045em 0.02em 0 var(--misprint-a), -0.04em -0.015em 0 var(--misprint-b); }
+  0%, 4.5%, 100% { --jolt: 0; }
+  1.5% { --jolt: 1; }
+  3% { --jolt: -2.1; }
+}
+/* Focus follows the screen: type is in register through the middle of the viewport and drifts out of
+   register as it heads for either edge. */
+@supports (animation-timeline: view()) {
+  :where(:root[data-verse]) :where(h1, h2, .display) {
+    animation: verse-misprint 5s 1.2s step-end infinite, verse-focus linear both;
+    animation-timeline: auto, view();
+  }
+}
+@keyframes verse-focus {
+  0% { --focus: 2.4; }
+  32%, 68% { --focus: 0; }
+  100% { --focus: 2.4; }
 }
 
 /* ── Verse project panels (Sheet.tsx): the panel becomes a comic page. Each block is a panel with a
@@ -559,6 +592,41 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
 :root[data-verse] .sheet-shots > li { padding: 6px 6px 10px; }
 :root[data-verse] .sheet-shots > li:nth-child(odd) .sheet-shot { rotate: -1.2deg; }
 :root[data-verse] .sheet-shots > li:nth-child(even) .sheet-shot { rotate: 1deg; }
+
+/* ── No glow (after the films' "we were against glow"): in the verse nothing is blurred. Light is
+   drawn as halftone dots and shadow as ink lines. The live app demos keep their own look. ── */
+:root[data-verse] {
+  /* A drop shadow as three ink lines that thicken away from the object, with paper between them. */
+  --ink-lines: 3px 3px 0 var(--bg), 4px 4px 0 var(--fg), 6px 6px 0 var(--bg), 7.5px 7.5px 0 var(--fg), 9.5px 9.5px 0 var(--bg), 11.5px 11.5px 0 var(--fg);
+  --ink-lines-sm: 2px 2px 0 var(--bg), 3px 3px 0 var(--fg), 4.5px 4.5px 0 var(--bg), 6px 6px 0 var(--fg);
+}
+:root[data-verse] [class*="backdrop-blur"]:not(:is(.sr-app, .iv-app) *) { backdrop-filter: none; }
+/* Bars that used to be frosted glass are plain paper with an ink edge: nothing busy behind the icons. */
+:root[data-verse] .glass {
+  background-color: var(--bg);
+  border: 2px solid var(--fg);
+  box-shadow: none;
+}
+/* Soft drop shadows become ink lines. */
+:root[data-verse] :is(.shadow-2xl, .shadow-lg):not(:is(.sr-app, .iv-app) *) { box-shadow: var(--ink-lines); }
+:root[data-verse] .shadow-sm:not(:is(.sr-app, .iv-app, .glass) *, .glass) { box-shadow: var(--ink-lines-sm); }
+/* Offset lines on a circle read as a stack of discs, so round things get an inked ring instead. */
+:root[data-verse] .rounded-full:is(.shadow-2xl, .shadow-lg, .shadow-sm):not(:is(.sr-app, .iv-app) *) { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
+/* The project panel sits on the right edge, so its shadow falls to the left. */
+:root[data-verse] .sheet-panel.shadow-2xl { box-shadow: -3px 0 0 var(--bg), -4px 0 0 var(--fg), -6px 0 0 var(--bg), -7.5px 0 0 var(--fg), -9.5px 0 0 var(--bg), -11.5px 0 0 var(--fg); }
+:root[data-verse] .turntable { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), var(--ink-lines); }
+/* The cursor glow on work rows is a halftone light: soft dots times a falloff, thresholded into crisp
+   accent dots by the #ink-dots filter (layout.tsx), so they shrink from the middle out. */
+:root[data-verse] .spotlight {
+  background:
+    radial-gradient(circle at center, #fff 0%, #000 92%),
+    radial-gradient(circle, #fff 0%, #000 72%) 0 0 / 8px 8px;
+  background-blend-mode: multiply;
+  filter: url(#ink-dots);
+}
+.ink-dots-ink { flood-color: var(--accent); flood-opacity: 0.55; }
+/* The copied-email label swaps by sliding out of register instead of blurring. */
+:root[data-verse] .copy-swap.is-out { filter: none; text-shadow: 0.12em 0 0 var(--misprint-a), -0.12em 0 0 var(--misprint-b); }
 
 @media (prefers-reduced-motion: reduce) {
   :root[data-verse] :is(h1, h2, .display), :root[data-verse] .comic { animation: none; }
@@ -597,7 +665,9 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
 
 /* The trick, 1.7s: sink into the web, launch, backflip at the top (burst, page glitches), drop back in,
    and the hammock bounces under him. */
-.spidey.go .spidey-man { animation: spidey-jump 1.7s both; transform-box: fill-box; transform-origin: center; }
+/* fill-box now includes the spider-sense lines, so the origins are set to land on the same points
+   as before the lines were added: the middle of his figure for the flip, his hips for sitting up. */
+.spidey.go .spidey-man { animation: spidey-jump 1.7s both; transform-box: fill-box; transform-origin: 46.9% 46.1%; }
 .spidey.go .spidey-net { animation: spidey-web 1.7s both; }
 .spidey.go .spidey-burst { animation: spidey-burst 1.7s both; }
 .spidey.go .spidey-head, .spidey.go .spidey-crossed { animation: none; }
@@ -630,13 +700,25 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
 
 
 /* Spidey's moods (Spidey.tsx). Watching: head follows a nearby cursor. Alert: a project is open, so he
-   sits up with a "!". Asleep: eyes shut, slow breathing, z's drifting up. */
+   sits up and his spider-sense goes off. Asleep: eyes shut, slow breathing, z's drifting up. */
 .spidey-head { rotate: var(--look, 0deg); transition: rotate 0.35s var(--ease-out); }
 .spidey.watching .spidey-eyes { scale: 1.12 1.12; transition: scale 0.2s; }
-.spidey-bang, .spidey-zzz text { opacity: 0; }
-.spidey.alert:not(.go) .spidey-man { animation: none; transform-box: fill-box; transform-origin: 30% 90%; transform: rotate(-28deg) translate(-2px, -6px); transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
-.spidey.alert:not(.go) .spidey-bang { animation: spidey-bang 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) both; transform-box: fill-box; transform-origin: 50% 100%; }
-@keyframes spidey-bang { from { opacity: 0; scale: 0.2; } to { opacity: 1; scale: 1; } }
+.spidey-zzz text, .spidey-sense path { opacity: 0; }
+.spidey.alert:not(.go) .spidey-man { animation: none; transform-box: fill-box; transform-origin: 29.7% 83%; transform: rotate(-28deg) translate(-2px, -6px); transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+/* Spider-sense: the lines draw outward from his head one after another, then boil (each line flips
+   between its two drawings every 120ms). Ink normally; in the verse they alternate the red and blue
+   of the misprint. */
+.spidey-sense path { stroke: currentColor; stroke-dasharray: 1; }
+:root[data-verse] .spidey-sense > g:nth-child(odd) path { stroke: var(--misprint-a); }
+:root[data-verse] .spidey-sense > g:nth-child(even) path { stroke: var(--misprint-b); }
+.spidey.alert:not(.go) .spidey-sense path {
+  animation: spidey-sense-draw 0.3s calc(0.15s + var(--i) * 40ms) var(--ease-out) both, spidey-sense-boil 0.24s calc(0.45s + var(--i) * 40ms) step-end infinite;
+}
+.spidey.alert:not(.go) .spidey-sense path:last-child { animation-name: spidey-sense-draw-b, spidey-sense-boil-b; }
+@keyframes spidey-sense-draw { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+@keyframes spidey-sense-draw-b { from, to { opacity: 0; } }
+@keyframes spidey-sense-boil { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes spidey-sense-boil-b { 0% { opacity: 0; } 50% { opacity: 1; } }
 .spidey.asleep:not(.alert) .spidey-eyes { animation: none; scale: 1 0.12; }
 .spidey.asleep:not(.alert) .spidey-man { animation: spidey-breathe 2.8s ease-in-out infinite; }
 @keyframes spidey-breathe { 50% { transform: translateY(1.2px) scale(1.02, 0.97); } }
@@ -644,5 +726,15 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
 .spidey.asleep:not(.alert) .spidey-zzz text:nth-child(2) { animation-delay: 1s; }
 .spidey.asleep:not(.alert) .spidey-zzz text:nth-child(3) { animation-delay: 2s; }
 @keyframes spidey-z { 0% { opacity: 0; translate: 0 4px; } 25%, 70% { opacity: 0.8; } 100% { opacity: 0; translate: 6px -6px; } }
-.spidey.go .spidey-bang, .spidey.go .spidey-zzz text { animation: none; opacity: 0; }
+.spidey.go .spidey-sense path, .spidey.go .spidey-zzz text { animation: none; opacity: 0; }
+/* Dropping in: when a project opens with his corner scrolled away, the hammock comes down into the
+   top-left of the screen on its threads, and goes back up when the panel closes (Spidey.tsx). */
+.spidey.drop { position: fixed; animation: spidey-drop 0.5s var(--ease-out) both; }
+.spidey.drop.lift { animation: spidey-lift 0.35s ease-in both; }
+@keyframes spidey-drop { from { translate: 0 -110%; } }
+@keyframes spidey-lift { to { translate: 0 -110%; } }
+@media (prefers-reduced-motion: reduce) {
+  .spidey.alert .spidey-sense path:first-child { animation: none; opacity: 1; stroke-dashoffset: 0; }
+  .spidey.alert .spidey-sense path:last-child { animation: none; }
+}
 

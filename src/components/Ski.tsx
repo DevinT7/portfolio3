@@ -370,7 +370,7 @@ export function Ski() {
 
       {active && (
         <div className="pointer-events-none absolute inset-x-0 top-4 flex justify-center">
-          <p className="label flex items-center gap-3 rounded-full border border-line bg-bg/85 px-4 py-2 text-fg backdrop-blur">
+          <p className="glass label flex items-center gap-3 rounded-full border border-line bg-bg/85 px-4 py-2 text-fg backdrop-blur">
             <span className="text-accent">Ski</span>
             <span className="tabular-nums">{time(hud.t)}</span>
             <span className="tabular-nums">{hud.m} m</span>

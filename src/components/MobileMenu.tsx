@@ -50,7 +50,7 @@ export function MobileMenu({ current }: { current: "home" | "about" }) {
         aria-label="Open menu"
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="fixed top-4 right-4 z-40 grid size-11 place-items-center rounded-xl border border-line bg-bg/85 text-fg shadow-sm backdrop-blur-md"
+        className="glass fixed top-4 right-4 z-40 grid size-11 place-items-center rounded-xl border border-line bg-bg/85 text-fg shadow-sm backdrop-blur-md"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
           <path d="M4 7h16M4 12h16M4 17h16" />

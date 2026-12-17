@@ -72,7 +72,7 @@ export function Dock({ children }: { children: ReactNode }) {
           e.stopPropagation();
         }}
         onContextMenu={(e) => held.current && e.preventDefault()}
-        className="flex items-start justify-between gap-1 rounded-3xl border border-line bg-bg/85 px-2 py-2 shadow-sm backdrop-blur-md select-none [-webkit-touch-callout:none] max-md:touch-none md:justify-start md:gap-3 md:px-3"
+        className="glass flex items-start justify-between gap-1 rounded-3xl border border-line bg-bg/85 px-2 py-2 shadow-sm backdrop-blur-md select-none [-webkit-touch-callout:none] max-md:touch-none md:justify-start md:gap-3 md:px-3"
       >
         {children}
       </ul>

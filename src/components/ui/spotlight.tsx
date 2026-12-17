@@ -23,7 +23,7 @@ export function Spotlight({ className, size = 200 }: SpotlightProps) {
     const parent = containerRef.current?.parentElement;
     if (!parent) return;
     parent.style.position = 'relative';
-    parent.style.overflow = 'hidden';
+    parent.style.overflow = 'clip'; // clips like hidden, but isn't a scroll container (so scroll-driven effects inside still track the page)
 
     const track = (e: PointerEvent) => {
       const { left, top } = parent.getBoundingClientRect();
@@ -48,7 +48,7 @@ export function Spotlight({ className, size = 200 }: SpotlightProps) {
     <motion.div
       ref={containerRef}
       className={cn(
-        'pointer-events-none absolute top-0 left-0 rounded-full bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--accent)_26%,transparent),transparent_72%)] blur-xl transition-opacity duration-200',
+        'spotlight pointer-events-none absolute top-0 left-0 rounded-full bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--accent)_26%,transparent),transparent_72%)] blur-xl transition-opacity duration-200',
         isHovered ? 'opacity-100' : 'opacity-0',
         className
       )}
