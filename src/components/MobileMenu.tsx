@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ResumeViewer } from "@/components/ResumeViewer";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { VerseToggle } from "@/components/VerseToggle";
 import { site } from "@/content/site";
 
 /**
@@ -112,6 +113,13 @@ export function MobileMenu({ current }: { current: "home" | "about" }) {
                 <span className="hidden dark:inline">Light</span>
               </span>
             </ThemeToggle>
+            <VerseToggle className={row}>
+              <span>Verse</span>
+              <span className="label">
+                <span className="verse-off">On</span>
+                <span className="verse-on">Off</span>
+              </span>
+            </VerseToggle>
           </nav>
         </div>
       </div>

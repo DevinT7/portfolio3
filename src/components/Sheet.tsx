@@ -173,7 +173,7 @@ export function Sheet({ entries }: Props) {
             aria-modal="true"
             aria-label={w.name}
             tabIndex={-1}
-            className="absolute inset-y-0 right-0 w-full max-w-[34rem] overflow-y-auto bg-bg shadow-2xl outline-none"
+            className="sheet-panel absolute inset-y-0 right-0 w-full max-w-[34rem] overflow-y-auto bg-bg shadow-2xl outline-none"
           >
             {/* Contents wait for the box to mostly arrive, so they aren't stretched mid-morph. */}
             <motion.div
@@ -181,7 +181,7 @@ export function Sheet({ entries }: Props) {
               initial={{ opacity: VARIANT === "morph" ? 0 : 1 }}
               animate={{ opacity: 1, transition: { delay: 0.25, duration: 0.3 } }}
             >
-        <div className="sticky top-0 z-10 flex h-16 items-center justify-between bg-bg px-6 md:h-20 md:px-8">
+        <div className="sheet-bar sticky top-0 z-10 flex h-16 items-center justify-between bg-bg px-6 md:h-20 md:px-8">
           <span className="label">{w && `${w.role} · ${w.when}`}</span>
           <button type="button" onClick={close} className="label -mr-3 h-11 px-3 text-fg hover:text-accent">
             Close ✕
@@ -190,16 +190,16 @@ export function Sheet({ entries }: Props) {
 
         {w && (
           <article key={w.id} className="flex flex-col gap-8 px-6 pb-12 md:px-8">
-            <div className="aspect-[16/10] overflow-hidden rounded-[20px]">
+            <div className="comic aspect-[16/10] overflow-hidden rounded-[20px]" style={{ "--n": 0 } as React.CSSProperties}>
               <Thumb found={w.found} logo={w.logo} name={w.name} i={w.tint} size="text-5xl" />
             </div>
-            <div>
+            <div className="comic comic-caption" style={{ "--n": 1 } as React.CSSProperties}>
               <h2 className="display text-[clamp(3rem,9vw,4.5rem)]">{w.name}</h2>
               <p className="mt-4 text-lg leading-relaxed">{w.summary}</p>
             </div>
-            <ul className="border-t border-line">
+            <ul className="sheet-did border-t border-line">
               {w.did.map((d) => (
-                <li key={d} className="flex gap-3 border-b border-line py-3.5 leading-relaxed">
+                <li key={d} className="comic flex gap-3 border-b border-line py-3.5 leading-relaxed" style={{ "--n": 2 + w.did.indexOf(d) } as React.CSSProperties}>
                   <span className="mt-[0.7em] h-0.5 w-3 shrink-0 bg-accent" aria-hidden />
                   {d}
                 </li>
@@ -211,12 +211,12 @@ export function Sheet({ entries }: Props) {
               <div>
                 <p className="label mb-3">{w.demo ? "Screens from the iOS app" : "Screens"}</p>
                 {/* Bleeds to the panel edge so it reads as scrollable. */}
-                <ul className="-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 md:-mx-8 md:px-8">
+                <ul className="sheet-shots -mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 md:-mx-8 md:px-8">
                   {w.shots.map((sh, i) => (
                     <li key={sh.src} className="shrink-0 snap-start">
                       <button type="button" onClick={() => setZoom({ id: w.id, i })} aria-label={`View larger: ${sh.alt}`} className="block cursor-zoom-in rounded-[18px] outline-offset-2">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={sh.src} alt="" loading="lazy" className="h-80 w-auto rounded-[18px] border border-line transition-opacity hover:opacity-90" />
+                        <img src={sh.src} alt="" loading="lazy" className="sheet-shot h-80 w-auto rounded-[18px] border border-line transition-opacity hover:opacity-90" />
                       </button>
                     </li>
                   ))}

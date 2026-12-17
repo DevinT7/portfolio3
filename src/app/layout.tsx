@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
 import { Presence } from "@/components/Presence";
+import { Spidey } from "@/components/Spidey";
 import "./globals.css";
 
 const grotesk = Schibsted_Grotesk({
@@ -30,6 +31,7 @@ try{
   var t=localStorage.getItem('theme');
   if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   d.setAttribute('data-theme',t);
+  if(localStorage.getItem('verse')==='1')d.setAttribute('data-verse','');
 }catch(e){}
 try{
   intro=!localStorage.getItem('intro')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -77,6 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <Presence />
+        <Spidey />
       </body>
     </html>
   );

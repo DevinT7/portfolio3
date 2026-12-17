@@ -1,0 +1,114 @@
+"use client";
+
+import { useRef } from "react";
+import { toggleVerse } from "./VerseToggle";
+
+/**
+ * A little Spider-Man lounging in a web hammock slung across the top-left corner: one end tied at
+ * the left edge just above the lap rail, the other at the top edge. He rocks gently and nods when
+ * you hover. Click him and he sinks into the web, gets launched, backflips at the top (a comic burst
+ * pops and the page glitches into or out of the verse), and drops back into the hammock, which
+ * bounces. Styles: globals.css, "Spidey". Sits outside #page, so the glitch's page copies skip him.
+ */
+
+type P = [number, number];
+const A: P = [3, 66]; // tied at the left edge
+const B: P = [112, 1]; // tied at the top edge
+
+// Hammock strands: cubic curves from A to B, each sagging a little deeper than the last.
+const STRANDS: [P, P][] = [
+  [[34, 66], [70, 50]],
+  [[30, 78], [76, 58]],
+  [[26, 88], [82, 64]],
+];
+
+const at = ([c1, c2]: [P, P], t: number): P => {
+  const u = 1 - t;
+  const f = (i: 0 | 1) => u * u * u * A[i] + 3 * u * u * t * c1[i] + 3 * u * t * t * c2[i] + t * t * t * B[i];
+  return [f(0), f(1)];
+};
+const d = ([c1, c2]: [P, P]) => `M${A} C${c1} ${c2} ${B}`;
+
+// Cross threads tie the strands together, like the mesh of a net.
+const TIES = [0.2, 0.32, 0.44, 0.56, 0.68, 0.8].map((t) => STRANDS.map((s) => at(s, t)));
+
+// He lies in the deepest stretch of the middle strand, his back along it, head up the slope.
+const SEAT = 0.44;
+const [sx, sy] = at(STRANDS[1], SEAT);
+const [ax, ay] = at(STRANDS[1], SEAT - 0.05);
+const [bx, by] = at(STRANDS[1], SEAT + 0.05);
+const ANGLE = Math.atan2(by - ay, bx - ax);
+const SLOPE = (ANGLE * 180) / Math.PI;
+// Lifted off the strand along its upward normal, so he lies on the web rather than under it.
+const LIFT = 9;
+const SEAT_X = sx + Math.sin(ANGLE) * LIFT;
+const SEAT_Y = sy - Math.cos(ANGLE) * LIFT;
+
+export function Spidey() {
+  const root = useRef<HTMLButtonElement>(null);
+  const busy = useRef(false);
+
+  const go = () => {
+    const el = root.current;
+    if (!el || busy.current) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return toggleVerse();
+    busy.current = true;
+    el.classList.add("go");
+    setTimeout(toggleVerse, 560); // the burst, at the top of the jump
+    setTimeout(() => {
+      el.classList.remove("go");
+      busy.current = false;
+    }, 1700);
+  };
+
+  return (
+    <button ref={root} type="button" onClick={go} className="spidey" aria-label="Toggle the comic-book theme">
+      <svg viewBox="0 0 116 96" width="116" height="96" aria-hidden overflow="visible">
+        <g className="spidey-net" fill="none" stroke="currentColor" strokeLinecap="round">
+          {STRANDS.map((s, i) => (
+            <path key={i} d={d(s)} strokeWidth={i === 0 ? 1.4 : 1} opacity={i === 0 ? 0.85 : 0.55} />
+          ))}
+          {TIES.map((pts, i) => (
+            <polyline key={i} points={pts.map((p) => p.join(",")).join(" ")} strokeWidth="0.8" opacity="0.45" />
+          ))}
+        </g>
+
+        {/* Outer: where he lies. Middle: the screen-space jump and flip. Inner: his pose along the web. */}
+        <g transform={`translate(${SEAT_X} ${SEAT_Y})`}>
+          <g className="spidey-man">
+            <polygon
+              className="spidey-burst"
+              points="0,-26 5,-10 20,-18 11,-4 26,1 10,6 18,20 4,11 0,27 -5,11 -19,20 -11,5 -26,0 -10,-5 -20,-18 -5,-10"
+              fill="#e2283b"
+              stroke="#ffe45c"
+              strokeWidth="3"
+            />
+            <g transform={`rotate(${SLOPE + 90}) translate(-15 -23) scale(0.75)`} stroke="#141218" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round">
+              {/* Drawn standing, head up; turned so he lies back along the web. y here grows toward his
+                  feet, and his back faces the web. */}
+              <g className="spidey-legs">
+                <path d="M15.5 32 14.5 47h5l.5-15z" fill="#2546d8" />
+                <path className="spidey-crossed" d="M24.5 32 21 46.5l4.6 1.2 3.2-15z" fill="#2546d8" />
+                <path d="M14.3 44h5.4l-.2 6h-5.6z" fill="#e2283b" />
+                <path className="spidey-crossed" d="M21 44.5l5 1.3-1.5 5.8-5.3-1.4z" fill="#e2283b" />
+              </g>
+              {/* arms folded up behind his head */}
+              <path d="M12.5 18.5 9 9.5l3-1.5 3.5 9M27.5 18.5 31 9.5l-3-1.5-3.5 9" fill="#2546d8" />
+              <path d="M12 17.5h16l-2.5 15h-11z" fill="#2546d8" />
+              <path d="M15 17.5h10l-1.6 15h-6.8z" fill="#e2283b" />
+              <path d="M20 21.5v6M17.6 22.6l4.8 3.8M22.4 22.6l-4.8 3.8" strokeWidth="0.9" />
+              <g className="spidey-head">
+                <ellipse cx="20" cy="9.5" rx="7.2" ry="8.2" fill="#e2283b" />
+                <path d="M20 1.3v16.4M12.9 9.5h14.2M15 3.6l10 11.8M25 3.6 15 15.4" strokeWidth="0.45" opacity="0.6" />
+                <g className="spidey-eyes" fill="#fff" strokeWidth="1.1">
+                  <path d="M18.6 9.6c-.6 2.2-3 3-4.8 2.1-.6-2.2.6-4.6 2.6-5.1.9 1 1.9 1.8 2.2 3z" />
+                  <path d="M21.4 9.6c.6 2.2 3 3 4.8 2.1.6-2.2-.6-4.6-2.6-5.1-.9 1-1.9 1.8-2.2 3z" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </button>
+  );
+}
