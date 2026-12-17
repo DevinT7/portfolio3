@@ -488,6 +488,7 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
 :root[data-verse] .verse-off { display: none; }
 /* The dock's web icon picks up the accent while the theme is on. */
 :root[data-verse] [aria-label="Toggle the comic-book theme"] { color: var(--accent); }
+:root[data-verse] [aria-label="Toggle the comic-book theme"]:is(:hover, :focus-visible) { color: #fff; }
 
 /* The swap, after the Self Love record's glitch. Like the record it cuts hard between single frames
    rather than sliding: eight 75ms frames (12.5% each), every keyframe held with step-end. Layers are
