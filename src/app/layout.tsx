@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
+import { Schibsted_Grotesk, IBM_Plex_Mono, Source_Serif_4, Silkscreen, VT323 } from "next/font/google";
 import { Presence } from "@/components/Presence";
 import { Spidey } from "@/components/Spidey";
 import "./globals.css";
@@ -23,6 +23,10 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
   display: "swap",
 });
+
+// Pixel faces for the verse chat's Spidey Tracker (Ask.tsx).
+const silkscreen = Silkscreen({ variable: "--font-pixel", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
+const vt323 = VT323({ variable: "--font-crt", subsets: ["latin"], weight: "400", display: "swap" });
 
 const BOOT = `(function(){
 var d=document.documentElement,intro=false;
@@ -66,7 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${grotesk.variable} ${sourceSerif.variable} ${plexMono.variable} antialiased`}
+      className={`${grotesk.variable} ${sourceSerif.variable} ${plexMono.variable} ${silkscreen.variable} ${vt323.variable} antialiased`}
     >
       <head>
         {/* Runs before first paint:
