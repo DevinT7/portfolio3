@@ -564,9 +564,10 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
   :root[data-verse] :is(h1, h2, .display), :root[data-verse] .comic { animation: none; }
 }
 
-/* ── Spidey (Spidey.tsx): lounging in a web hammock across the top-left corner. ── */
+/* ── Spidey (Spidey.tsx): lounging in a web hammock across the top-left corner of the page.
+   Absolute, not fixed, so he scrolls away with the header instead of riding over the content. ── */
 .spidey {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   z-index: 60;

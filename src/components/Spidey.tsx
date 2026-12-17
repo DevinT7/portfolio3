@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { toggleVerse } from "./VerseToggle";
 
 /**
- * A little Spider-Man lounging in a web hammock slung across the top-left corner: one end tied at
+ * A little Spider-Man lounging in a web hammock slung across the page's top-left corner (it scrolls away with the header): one end tied at
  * the left edge just above the lap rail, the other at the top edge. He rocks gently and nods when
  * you hover. Click him and he sinks into the web, gets launched, backflips at the top (a comic burst
  * pops and the page glitches into or out of the verse), and drops back into the hammock, which

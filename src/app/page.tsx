@@ -8,7 +8,6 @@ import { F1, F1Button } from "@/components/F1";
 import { Ask } from "@/components/Ask";
 import { PageTransition } from "@/components/PageTransition";
 import { GithubActivity } from "@/components/GithubActivity";
-import { LapRail } from "@/components/LapRail";
 import { Wipe } from "@/components/Wipe";
 import { EntryList } from "@/components/EntryList";
 import { Thumb } from "@/components/Thumb";
@@ -137,7 +136,6 @@ export default function Home() {
       </div>
       </PageTransition>
 
-      <LapRail />
       <Ski />
       <F1 />
       <Ask />
