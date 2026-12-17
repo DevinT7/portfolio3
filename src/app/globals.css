@@ -580,6 +580,8 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
   -webkit-tap-highlight-color: transparent;
 }
 .spidey svg { display: block; overflow: visible; }
+/* On phones the name sits right under the corner, so the whole hammock shrinks to fit above it. */
+@media (max-width: 767px) { .spidey { transform: scale(0.55); transform-origin: 0 0; } }
 .spidey-net { transform-box: view-box; transform-origin: 50% 0; }
 .spidey-man { animation: spidey-rock 3.6s ease-in-out infinite alternate; }
 @keyframes spidey-rock { from { transform: translate(-0.6px, 0.4px); } to { transform: translate(0.6px, 1.4px); } }
