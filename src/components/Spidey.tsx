@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { toggleVerse } from "./VerseToggle";
 
 /**
@@ -9,7 +9,13 @@ import { toggleVerse } from "./VerseToggle";
  * you hover. Click him and he sinks into the web, gets launched, backflips at the top (a comic burst
  * pops and the page glitches into or out of the verse), and drops back into the hammock, which
  * bounces. Styles: globals.css, "Spidey". Sits outside #page, so the glitch's page copies skip him.
+ *
+ * He also keeps an eye on things: his head turns toward the cursor when it comes near, he sits up
+ * with a "!" when a project opens, and after 30s with nothing happening he dozes off (z z z) until
+ * the next move, scroll or key.
  */
+const SLEEP_AFTER = 30_000;
+const LOOK_RANGE = 260;
 
 type P = [number, number];
 const A: P = [3, 66]; // tied at the left edge
@@ -48,6 +54,61 @@ export function Spidey() {
   const root = useRef<HTMLButtonElement>(null);
   const busy = useRef(false);
 
+  useEffect(() => {
+    const el = root.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Sit up while a project panel is open (the panel follows the URL hash).
+    const sync = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const open = !!id && !!document.querySelector(`ul a[href="#${CSS.escape(id)}"]`);
+      el.classList.toggle("alert", open);
+    };
+    sync();
+    addEventListener("hashchange", sync);
+
+    // Doze after a while with no activity; any activity wakes him.
+    let nap = 0;
+    const wake = () => {
+      el.classList.remove("asleep");
+      clearTimeout(nap);
+      nap = window.setTimeout(() => el.classList.add("asleep"), SLEEP_AFTER);
+    };
+    wake();
+
+    // Turn his head toward a nearby cursor.
+    const head = el.querySelector<SVGGElement>(".spidey-head");
+    let frame = 0;
+    const look = (e: PointerEvent) => {
+      wake();
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const r = head?.getBoundingClientRect();
+        if (!r) return;
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        const near = Math.hypot(dx, dy) < LOOK_RANGE;
+        // Rightward and downward cursors tip his head forward, the rest back; capped so it stays natural.
+        const tilt = near ? Math.max(-28, Math.min(28, (dx + dy) * 0.12)) : 0;
+        el.style.setProperty("--look", `${tilt}deg`);
+        el.classList.toggle("watching", near);
+      });
+    };
+    addEventListener("pointermove", look, { passive: true });
+    addEventListener("scroll", wake, { passive: true });
+    addEventListener("keydown", wake);
+
+    return () => {
+      removeEventListener("hashchange", sync);
+      removeEventListener("pointermove", look);
+      removeEventListener("scroll", wake);
+      removeEventListener("keydown", wake);
+      clearTimeout(nap);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const go = () => {
     const el = root.current;
     if (!el || busy.current) return;
@@ -83,6 +144,12 @@ export function Spidey() {
               stroke="#ffe45c"
               strokeWidth="3"
             />
+            <text className="spidey-bang" x="10" y="-14" textAnchor="middle" fill="#e2283b" stroke="#141218" strokeWidth="0.8" fontSize="16" fontWeight="800">!</text>
+            <g className="spidey-zzz" fill="currentColor" fontFamily="var(--font-mono)" fontWeight="600">
+              <text x="10" y="-12" fontSize="7">z</text>
+              <text x="15" y="-19" fontSize="8.5">z</text>
+              <text x="21" y="-27" fontSize="10">z</text>
+            </g>
             <g transform={`rotate(${SLOPE + 90}) translate(-15 -23) scale(0.75)`} stroke="#141218" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round">
               {/* Drawn standing, head up; turned so he lies back along the web. y here grows toward his
                   feet, and his back faces the web. */}

@@ -627,3 +627,22 @@ html[data-nav] .wipe::after, .js .wipe.is-set::after { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .spidey-man, .spidey-eyes, .spidey:hover .spidey-head, .spidey:hover .spidey-crossed { animation: none; }
 }
+
+
+/* Spidey's moods (Spidey.tsx). Watching: head follows a nearby cursor. Alert: a project is open, so he
+   sits up with a "!". Asleep: eyes shut, slow breathing, z's drifting up. */
+.spidey-head { rotate: var(--look, 0deg); transition: rotate 0.35s var(--ease-out); }
+.spidey.watching .spidey-eyes { scale: 1.12 1.12; transition: scale 0.2s; }
+.spidey-bang, .spidey-zzz text { opacity: 0; }
+.spidey.alert:not(.go) .spidey-man { animation: none; transform-box: fill-box; transform-origin: 30% 90%; transform: rotate(-28deg) translate(-2px, -6px); transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.spidey.alert:not(.go) .spidey-bang { animation: spidey-bang 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes spidey-bang { from { opacity: 0; scale: 0.2; } to { opacity: 1; scale: 1; } }
+.spidey.asleep:not(.alert) .spidey-eyes { animation: none; scale: 1 0.12; }
+.spidey.asleep:not(.alert) .spidey-man { animation: spidey-breathe 2.8s ease-in-out infinite; }
+@keyframes spidey-breathe { 50% { transform: translateY(1.2px) scale(1.02, 0.97); } }
+.spidey.asleep:not(.alert) .spidey-zzz text { animation: spidey-z 3s ease-out infinite; }
+.spidey.asleep:not(.alert) .spidey-zzz text:nth-child(2) { animation-delay: 1s; }
+.spidey.asleep:not(.alert) .spidey-zzz text:nth-child(3) { animation-delay: 2s; }
+@keyframes spidey-z { 0% { opacity: 0; translate: 0 4px; } 25%, 70% { opacity: 0.8; } 100% { opacity: 0; translate: 6px -6px; } }
+.spidey.go .spidey-bang, .spidey.go .spidey-zzz text { animation: none; opacity: 0; }
+
