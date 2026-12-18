@@ -1,11 +1,18 @@
 .kitchen {
   container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   scroll-margin-top: 24px;
   --paper: #fffdf6;
   --ink: #191914;
   --pen: #1d4ed8;
   --rule: #19191435;
 }
+
+.rail, .detail { grid-area: 1 / 1; }
+.rail + .detail { opacity: 0; pointer-events: none; z-index: 1; }
+.rail[inert] { pointer-events: none; }
 
 :global([data-theme="dark"]) .kitchen { --paper: #edeae1; --pen: #254cc1; }
 .kitchen button { cursor: pointer; }
@@ -81,10 +88,15 @@
 .check { color: var(--pen); width: 2em; height: 1.5em; transform: rotate(-12deg); }
 .photo {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
   width: 100%;
   aspect-ratio: 1 / 1.1;
+}
+.crop {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
   background: #18150e0d;
 }
 .photo svg { position: absolute; width: 80%; height: 80%; }
@@ -119,7 +131,12 @@
   font-size: clamp(15px, 1.85cqw, 18px);
 }
 .summary .photo { aspect-ratio: 1.42; }
-.summary h3 { font-size: clamp(26px, 4.6cqw, 50px); margin: 2cqw 0 1.3cqw; }
+.summary h3 {
+  position: relative;
+  transform-origin: top left;
+  margin: 2cqw 0 1.3cqw;
+  font-size: clamp(26px, 4.6cqw, 50px);
+}
 .summary p { color: #605e58; }
 .parts { display: flex; gap: clamp(20px, 3cqw, 42px); border-bottom: 1px solid var(--rule); margin-bottom: .65em; }
 .parts button {
@@ -174,9 +191,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .ticket { transition: transform .38s var(--ease-out); }
   .ticket:focus-visible { transform: none; }
-  .receipt { animation: pull .4s var(--ease-out); }
   @media (hover: hover) {
     .ticket:hover { transform: translateY(-.65cqw) scale(1.035); }
   }
 }
-@keyframes pull { from { opacity: 0; transform: translateY(-12px); } }
