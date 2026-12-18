@@ -6,6 +6,7 @@ import { PageTransition } from "@/components/PageTransition";
 import { SiteDock } from "@/components/SiteDock";
 import { Explore } from "@/components/Explore";
 import { Music } from "@/components/music/Music";
+import { Kitchen } from "@/components/kitchen/Kitchen";
 import { Chapter } from "@/components/Chapter";
 import { site } from "@/content/site";
 
@@ -49,6 +50,7 @@ export default function About() {
         <Chapter id="travel-label" title="Travel" note={`Been to · ${places.length}`}>
           <Explore photos={photos} places={places} />
         </Chapter>
+        <Kitchen />
       </main>
 
       <footer

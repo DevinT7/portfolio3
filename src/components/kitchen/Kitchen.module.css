@@ -1,0 +1,182 @@
+.kitchen {
+  container-type: inline-size;
+  scroll-margin-top: 24px;
+  --paper: #fffdf6;
+  --ink: #191914;
+  --pen: #1d4ed8;
+  --rule: #19191435;
+}
+
+:global([data-theme="dark"]) .kitchen { --paper: #edeae1; --pen: #254cc1; }
+.kitchen button { cursor: pointer; }
+.kitchen button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+@media (max-width: 767px) {
+  .count { display: inline-block; margin-right: 56px; }
+  .kitchen { scroll-margin-top: 72px; }
+}
+
+.rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5cqw 2.25cqw;
+  padding: 0 1.25cqw 1.5cqw;
+  isolation: isolate;
+}
+
+.rail li { position: relative; display: flex; padding-top: 1cqw; }
+.rail li:nth-child(4n+1) { --lean: 1.85deg; }
+.rail li:nth-child(4n+2) { --lean: -.9deg; }
+.rail li:nth-child(4n+3) { --lean: .65deg; }
+.rail li:nth-child(4n) { --lean: -1.7deg; }
+
+/* The first ticket in each row holds the full-width metal strip. */
+.rail li::before {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  top: 0;
+  left: -1.25cqw;
+  width: 100cqw;
+  height: clamp(16px, 2.8cqw, 28px);
+  border: 1px solid #666562;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 1.4% 45%, #777 1px, #ddd 2px, #666 3px, transparent 4px),
+    radial-gradient(circle at 98.6% 45%, #777 1px, #ddd 2px, #666 3px, transparent 4px),
+    linear-gradient(#969490, #ecebe8 8%, #aeada8 17%, #cecfce 59%, #858582 72%, #474744 77%, #a6a6a2 88%, #7b7c7a);
+  box-shadow: 0 2px 3px #0005, 0 5px 9px #0002, inset 2px 0 1px #fffc, inset -2px 0 1px #0003;
+}
+.rail li:nth-child(4n+1)::before { content: ""; }
+
+.ticket {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  transform-origin: 50% 2%;
+  transform: rotate(var(--lean));
+  filter: drop-shadow(0 2px 2px #0002) drop-shadow(2px 9px 7px #0002);
+}
+
+.slip {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: clamp(23px, 3.9cqw, 38px) 1.55cqw 2.6cqw;
+  gap: 1.45cqw;
+  background: linear-gradient(#0004, transparent 12%, transparent 82%, #00000006 94%, #ffffff35), var(--paper);
+  color: var(--ink);
+  /* Keep the torn edge inside the shadow cast by the whole ticket. */
+  mask:
+    linear-gradient(black, black) top / 100% calc(100% - 5px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, black 90deg, transparent 90deg) bottom / 10px 6px repeat-x;
+}
+
+.order, .link, .summary p {
+  font: 400 clamp(11px, 1.55cqw, 14px)/1.25 var(--font-mono);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.order, .link { display: flex; align-items: center; justify-content: space-between; }
+.check { color: var(--pen); width: 2em; height: 1.5em; transform: rotate(-12deg); }
+.photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  background: #18150e0d;
+}
+.photo svg { position: absolute; width: 80%; height: 80%; }
+.slip strong, .summary h3 {
+  font-weight: 700;
+  letter-spacing: -.044em;
+  line-height: 1.03;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.slip strong { font-size: clamp(16px, 2.85cqw, 30px); }
+.link {
+  margin-top: auto;
+  padding-top: 1.4cqw;
+  color: var(--pen);
+  border-top: 1px dashed #888780;
+}
+.link span { font-size: 1.25em; }
+.ticket:is(:hover, :focus-visible) .link, .controls button:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.detail { display: flex; flex-direction: column; gap: 1.5cqw; }
+.receipt {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  gap: 4%;
+  padding: 3.25cqw;
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 3px double #615e59;
+  border-bottom: 2px dashed #615e59;
+  box-shadow: 0 6px 14px #0002;
+  font-size: clamp(15px, 1.85cqw, 18px);
+}
+.summary .photo { aspect-ratio: 1.42; }
+.summary h3 { font-size: clamp(26px, 4.6cqw, 50px); margin: 2cqw 0 1.3cqw; }
+.summary p { color: #605e58; }
+.parts { display: flex; gap: clamp(20px, 3cqw, 42px); border-bottom: 1px solid var(--rule); margin-bottom: .65em; }
+.parts button {
+  color: #605e58;
+  font-size: 1.15em;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  padding-bottom: .5em;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.parts button[aria-pressed=true] { color: var(--pen); border-color: currentColor; }
+.instructions ul li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  padding: .55em 0;
+  border-bottom: 1px dashed var(--rule);
+}
+.instructions b { white-space: nowrap; font: 400 .94em var(--font-mono); }
+.instructions ol { list-style: decimal-leading-zero; padding-left: 2em; }
+.instructions ol li { padding-left: .35em; }
+.instructions ol li + li { margin-top: .85em; }
+.instructions li::marker { color: var(--pen); font: 400 .9em var(--font-mono); }
+.controls { display: flex; align-items: center; justify-content: space-between; }
+.controls button { min-height: 44px; color: var(--accent); text-transform: inherit; letter-spacing: inherit; }
+
+@container (max-width: 640px) {
+  .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7cqw 4cqw; padding-inline: 2cqw; }
+  .rail li:nth-child(odd)::before { content: ""; left: -2cqw; height: clamp(16px, 4cqw, 24px); }
+  .slip { gap: 2.4cqw; padding: max(23px, 5cqw) 2.8cqw max(16px, 4cqw); }
+  .slip strong { font-size: clamp(16px, 4.6cqw, 26px); }
+  .slip .photo { aspect-ratio: 1.4; }
+  .order, .link { font-size: clamp(10px, 3cqw, 13px); }
+  .link { padding-top: 2cqw; }
+  .receipt { grid-template-columns: minmax(0, 1fr); gap: 5cqw; padding: 4cqw; }
+  .summary .photo { aspect-ratio: 1.8; }
+  .summary h3 { margin: 4cqw 0 2cqw; }
+  .controls { font-size: 11px; }
+}
+
+/* Print outlines and red marks follow the rest of the comic theme. */
+:global([data-verse]) .kitchen { --paper: #fff6de; --pen: #ba1429; --ink: #141218; }
+:global([data-verse]) .ticket { filter: drop-shadow(4px 5px var(--misprint-b)); }
+:global([data-verse]) .slip, :global([data-verse]) .receipt { border: 3px solid var(--ink); }
+:global([data-verse]) .receipt { box-shadow: 5px 5px var(--misprint-b); }
+:global([data-verse]) .slip strong { font-weight: 800; font-style: italic; }
+:global([data-verse]) .order { background: #ffe45c; padding: .15em .3em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticket { transition: transform .38s var(--ease-out); }
+  .ticket:focus-visible { transform: none; }
+  .receipt { animation: pull .4s var(--ease-out); }
+  @media (hover: hover) {
+    .ticket:hover { transform: translateY(-.65cqw) scale(1.035); }
+  }
+}
+@keyframes pull { from { opacity: 0; transform: translateY(-12px); } }

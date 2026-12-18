@@ -1,3 +1,5 @@
+import { kitchen } from "./kitchen";
+
 // All copy on the site. Keep it short and specific.
 //
 // Images: drop a file at /public/<path>.(jpg|png|webp|mp4|webm) and it's used automatically.
@@ -85,6 +87,7 @@ export const site = {
       { name: "Zürich, Switzerland", lat: 47.38, lon: 8.54 },
       { name: "Sri Lanka", lat: 7.87, lon: 80.77 },
     ],
+    kitchen,
   },
 
   work: [
