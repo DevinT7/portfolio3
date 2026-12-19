@@ -129,7 +129,7 @@ export function PhotoViewer({
         <span className="label text-fg">{p.caption}</span>
         {canMap(p) && (
           <button type="button" onClick={() => onMap(p)} className="label h-11 text-fg transition-colors hover:text-accent">
-            Show on map ↓
+            Show on map ↑
           </button>
         )}
         <button type="button" onClick={close} className="label h-11 text-fg transition-colors hover:text-accent">

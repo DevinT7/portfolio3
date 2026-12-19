@@ -21,7 +21,7 @@ export default function Travel() {
         <ScrollEffects />
         <NavOrigin />
         <header className="rise flex h-16 items-center pl-16 md:h-20 md:pl-24 min-[1440px]:pl-0" data-reveal>
-          <Link href="/about#travel-label" transitionTypes={["nav-back"]} className="label py-3 text-fg hover:text-accent">
+          <Link href="/about" transitionTypes={["nav-back"]} className="label py-3 text-fg hover:text-accent">
             ← About
           </Link>
         </header>
@@ -29,9 +29,14 @@ export default function Travel() {
 
         <main>
           <div className="rise mb-8 pt-10 md:mb-10 md:pt-16" data-reveal>
-            <div className="mb-5 flex items-baseline justify-between gap-4">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4">
               <h1 className="display text-[clamp(3rem,6.5vw,5rem)]">Travel</h1>
-              <span className="label">{photos.length} photos</span>
+              <div className="label flex items-center gap-3 md:gap-5">
+                <span>{places.length} places</span>
+                <a href="#photos" className="py-3 text-fg hover:text-accent">
+                  {photos.length} photos <span aria-hidden className="text-accent">↓</span>
+                </a>
+              </div>
             </div>
             <span className="chapter-rule block h-[2px] bg-accent" aria-hidden />
           </div>
@@ -39,7 +44,7 @@ export default function Travel() {
         </main>
 
         <footer className="flex items-center justify-between py-16 md:py-24">
-          <Link href="/about#travel-label" transitionTypes={["nav-back"]} className="label py-3 text-fg hover:text-accent">
+          <Link href="/about" transitionTypes={["nav-back"]} className="label py-3 text-fg hover:text-accent">
             ← Back to About
           </Link>
           <p className="label">© {new Date().getFullYear()}</p>

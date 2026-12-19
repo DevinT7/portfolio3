@@ -6,7 +6,7 @@ import { PhotoViewer, type ViewerPhoto } from "./PhotoViewer";
 import { Tilt } from "@/components/ui/tilt";
 
 type Place = { name: string; lat: number; lon: number };
-type Photo = ViewerPhoto & { date?: string; featured?: boolean };
+type Photo = ViewerPhoto & { date?: string };
 
 const at = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
@@ -15,7 +15,7 @@ const at = (i: number) => ({ "--i": i }) as React.CSSProperties;
  * place's photos open under the map. Click a photo and it opens full size (see PhotoViewer),
  * with a link that flies the map to where it was taken.
  */
-export function Explore({ photos, places, preview = false }: { photos: Photo[]; places: Place[]; preview?: boolean }) {
+export function Explore({ photos, places }: { photos: Photo[]; places: Place[] }) {
   const [sel, setSel] = useState<number | null>(null);
   const [viewing, setViewing] = useState<number | null>(null);
   const map = useRef<HTMLDivElement>(null);
@@ -28,54 +28,45 @@ export function Explore({ photos, places, preview = false }: { photos: Photo[]; 
     map.current?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
   };
 
-  // Pins always have access to every photo. The viewer follows the visible grid in reading order.
-  const visible = preview ? photos.filter((p) => p.featured) : photos;
-  const portraits = visible.filter((p) => p.h > p.w);
-  const landscapes = visible.filter((p) => p.h <= p.w);
+  // Arrow keys follow the grid in reading order, with portraits first.
+  const portraits = photos.filter((p) => p.h > p.w);
+  const landscapes = photos.filter((p) => p.h <= p.w);
   const gallery = [...portraits, ...landscapes];
   const here = sel === null ? [] : photos.filter((p) => p.place === places[sel].name);
 
-  const mapSection = (
-    <section aria-label="Map" className={preview ? "mb-10 md:mb-14" : "mt-16 md:mt-28"}>
-      {!preview && (
-        <div className="rise mb-8 border-b-2 border-accent pb-4" data-reveal>
-          <h2 className="display text-[clamp(1.5rem,2.6vw,2rem)]">Where I’ve been</h2>
-        </div>
-      )}
-      <div ref={map} className="rise" data-reveal>
-        <TravelMap places={places} selected={sel} onSelect={setSel} />
-      </div>
-
-      {/* Photos from the selected place. */}
-      <div
-        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease-out)] ${here.length ? "mt-6 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-        aria-live="polite"
-      >
-        <div className="overflow-hidden">
-          {sel !== null && (
-            <>
-              <p className="label mb-3">
-                {places[sel].name} · {here.length} {here.length === 1 ? "photo" : "photos"}
-              </p>
-              <ul className="flex flex-wrap gap-3">
-                {here.map((p) => (
-                  <li key={p.src}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.src} alt={p.alt} loading="lazy" className="h-40 w-auto rounded-[14px] bg-line object-cover md:h-52" />
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-
   return (
     <>
-      {preview && mapSection}
-      <section aria-label="Photos" className="flex flex-col gap-4">
+      <section aria-label="Map" className="mb-10 md:mb-14">
+        <div ref={map} className="rise" data-reveal>
+          <TravelMap places={places} selected={sel} onSelect={setSel} />
+        </div>
+
+        {/* Photos from the selected place. */}
+        <div
+          className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease-out)] ${here.length ? "mt-6 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+          aria-live="polite"
+        >
+          <div className="overflow-hidden">
+            {sel !== null && (
+              <>
+                <p className="label mb-3">
+                  {places[sel].name} · {here.length} {here.length === 1 ? "photo" : "photos"}
+                </p>
+                <ul className="flex flex-wrap gap-3">
+                  {here.map((p) => (
+                    <li key={p.src}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.src} alt={p.alt} loading="lazy" className="h-40 w-auto rounded-[14px] bg-line object-cover md:h-52" />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section id="photos" aria-label="Photos" className="flex scroll-mt-20 flex-col gap-4">
         {/* Portraits and landscapes each get one shared shape so rows line up. */}
         {[
           // Four portraits sit in a 2x2 / 4-up grid; otherwise three across.
@@ -119,8 +110,6 @@ export function Explore({ photos, places, preview = false }: { photos: Photo[]; 
           </ul>
         ))}
       </section>
-
-      {!preview && mapSection}
 
       {viewing !== null && (
         <PhotoViewer
