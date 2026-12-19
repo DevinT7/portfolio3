@@ -1,13 +1,46 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import styles from "./TravelPass.module.css";
 
 // The plane and the dashed trail share the same curve in the SVG's coordinate space.
 const route = "M36 134 C120 25 218 33 288 102 C365 166 229 193 237 119 C245 28 380 175 516 78";
 
+// Lift a copy out of the masked ticket. The screen matrix includes the current
+// position and heading even if the plane is partway around the loop.
+function launch(jet: SVGGElement, pose: DOMMatrix) {
+  const { a, b, e: x, f: y } = pose;
+  const scale = Math.hypot(a, b);
+  const lead = Math.min(150, innerWidth * 0.18) / scale;
+  const exit = Math.max(90, scale * 110);
+  const path = `M${x} ${y} C${x + a * lead} ${y + b * lead} ${x} ${y * 0.35} ${innerWidth + exit} ${-exit}`;
+
+  const layer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  layer.setAttribute("aria-hidden", "true");
+  layer.classList.add(styles.takeoff);
+  const airborne = jet.cloneNode(true) as SVGGElement;
+  airborne.style.offsetPath = `path("${path}")`;
+  layer.append(airborne);
+  document.body.append(layer);
+
+  const duration = 680;
+  const flight = airborne.animate([
+    { offsetDistance: "0%", transform: `scale(${scale})` },
+    { offsetDistance: "100%", transform: `scale(${scale * 1.55})` },
+  ], { duration, easing: "cubic-bezier(.35, .05, .65, .55)", fill: "forwards" });
+
+  // Fade the outgoing page itself so the route transition captures the same opacity.
+  const fade = jet.closest("#page")?.animate({ opacity: [1, 0.32] }, {
+    delay: duration * 0.4, duration: duration * 0.6, easing: "ease-in", fill: "forwards",
+  });
+  return { layer, flight, fade };
+}
+
 export function TravelPass({ places, photos }: { places: number; photos: number }) {
+  const router = useRouter();
+  const departure = useRef<ReturnType<typeof launch> | null>(null);
   const link = useRef<HTMLAnchorElement>(null);
   const plane = useRef<SVGGElement>(null);
   const trail = useRef<SVGPathElement>(null);
@@ -15,7 +48,7 @@ export function TravelPass({ places, photos }: { places: number; photos: number 
   function fly() {
     const jet = plane.current;
     const line = trail.current;
-    if (!jet || !line || jet.getAnimations().length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (departure.current || !jet || !line || jet.getAnimations().length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timing = { duration: 1800, easing: "cubic-bezier(.3, 0, .2, 1)" };
     jet.animate([
@@ -24,6 +57,22 @@ export function TravelPass({ places, photos }: { places: number; photos: number 
       { offsetDistance: "100%", opacity: 1 },
     ], timing);
     line.animate({ strokeDashoffset: [1000, 0] }, timing);
+  }
+
+  function depart(event: { preventDefault(): void }) {
+    if (departure.current) return event.preventDefault();
+    const jet = plane.current;
+    const pose = jet?.getScreenCTM();
+    if (!jet || !pose || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const takeoff = launch(jet, pose);
+    event.preventDefault();
+    departure.current = takeoff;
+    jet.style.visibility = "hidden";
+    trail.current?.getAnimations().forEach((animation) => animation.pause());
+    takeoff.flight.onfinish = () => {
+      router.push("/travel", { transitionTypes: ["nav-forward"] });
+    };
   }
 
   useEffect(() => {
@@ -35,7 +84,19 @@ export function TravelPass({ places, photos }: { places: number; photos: number 
       fly();
     }, { threshold: 0.55 });
     observer.observe(pass);
-    return () => observer.disconnect();
+    const jet = plane.current;
+    const line = trail.current;
+    return () => {
+      observer.disconnect();
+      if (departure.current) {
+        departure.current.flight.cancel();
+        departure.current.fade?.cancel();
+        departure.current.layer.remove();
+        departure.current = null;
+        if (jet) jet.style.visibility = "";
+        line?.getAnimations().forEach((animation) => animation.cancel());
+      }
+    };
   }, []);
 
   return (
@@ -44,6 +105,7 @@ export function TravelPass({ places, photos }: { places: number; photos: number 
       href="/travel"
       transitionTypes={["nav-forward"]}
       className={styles.pass}
+      onNavigate={depart}
       onPointerEnter={(event) => { if (event.pointerType === "mouse") fly(); }}
       onFocus={(event) => { if (event.target.matches(":focus-visible")) fly(); }}
     >

@@ -123,3 +123,13 @@
 
 :global([data-theme="dark"]) .pass { --paper: #edeae1; }
 :global([data-verse]) .pass { filter: drop-shadow(5px 5px var(--misprint-a)); }
+
+.takeoff {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+}
