@@ -10,6 +10,7 @@ import { restaurants } from "@/content/restaurants";
 import { Kitchen } from "@/components/kitchen/Kitchen";
 import { Chapter } from "@/components/Chapter";
 import { site } from "@/content/site";
+import { TravelPass } from "./TravelPass";
 
 export const metadata: Metadata = {
   title: "About — Devin Thenuwara",
@@ -80,6 +81,7 @@ export default function About() {
             </div>
           </Chapter>
         )}
+        <TravelPass places={site.about.places.length} photos={site.about.photos.length} />
       </main>
 
       <footer

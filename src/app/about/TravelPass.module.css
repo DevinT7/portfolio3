@@ -1,0 +1,125 @@
+.pass {
+  --paper: #fffdf6;
+  --blue: #1d4ed8;
+  --stub: 17%;
+  display: block;
+  container-type: inline-size;
+  margin-top: clamp(64px, 8vw, 112px);
+  border-radius: 14px;
+  filter: drop-shadow(0 2px 2px #14182d19) drop-shadow(0 10px 12px #14182d15);
+}
+.pass:focus-visible { outline: 3px solid var(--accent); outline-offset: 7px; }
+
+/* The two punched edges sit on the perforation, even when the stub changes width. */
+.paper {
+  --cut: clamp(9px, 1.35cqw, 16px);
+  display: grid;
+  grid-template-columns: auto 1fr var(--stub);
+  align-items: center;
+  border-radius: inherit;
+  background: linear-gradient(105deg, var(--paper) 22%, #e1ebff 83%);
+  mask:
+    radial-gradient(circle at calc(100% - var(--stub)) 0%, transparent var(--cut), black calc(var(--cut) + 1px)),
+    radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent var(--cut), black calc(var(--cut) + 1px));
+  mask-composite: intersect;
+  overflow: hidden;
+  transition: transform .5s var(--ease-out);
+}
+.paper::before {
+  content: "";
+  grid-area: 1 / 1 / -1 / 3;
+  align-self: stretch;
+  background: radial-gradient(#315ec840 .9px, transparent 1px) 0 0 / 8px 8px;
+  mask-image: linear-gradient(90deg, transparent 24%, black 75%);
+}
+.copy {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: clamp(12px, 1.55cqw, 20px);
+  padding: clamp(24px, 3.1cqw, 40px) 0 clamp(24px, 3.1cqw, 40px) 4cqw;
+  color: #141720;
+}
+.label, .count, .flight text {
+  font: 500 clamp(11px, 1.2cqw, 14px)/1.25 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .055em;
+}
+.label { display: flex; gap: .8em; align-items: center; color: var(--blue); }
+.label svg { width: 2em; height: auto; }
+.title {
+  font-size: clamp(48px, 7.75cqw, 96px);
+  font-weight: 700;
+  letter-spacing: -.06em;
+  line-height: .95;
+}
+.flight {
+  grid-area: 1 / 2;
+  width: 95%;
+  justify-self: center;
+  color: var(--blue);
+  overflow: visible;
+}
+.flight text { font-size: 18px; }
+.plane { offset-distance: 100%; offset-anchor: 0 0; }
+.fold { filter: drop-shadow(-5px 9px 3px #12377636); }
+
+.stub {
+  position: relative;
+  grid-area: 1 / 3;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding-right: 24%;
+  background: var(--blue);
+  color: white;
+}
+.stub::before, .stub::after {
+  content: "";
+  position: absolute;
+  top: 11%;
+  bottom: 11%;
+}
+.stub::before {
+  left: -1px;
+  width: 2px;
+  background: repeating-linear-gradient(#153b94 0 5px, #fff 5px 10px);
+}
+.stub::after {
+  right: 12%;
+  width: 14%;
+  background: repeating-linear-gradient(white 0 1px, transparent 1px 3px, white 3px 6px, transparent 6px 9px, white 9px 11px, transparent 11px 12px, white 12px 13px, transparent 13px 17px, white 17px 22px, transparent 22px 24px);
+}
+.stub svg {
+  width: 52%;
+  transition: transform .5s var(--ease-out);
+}
+
+@container (max-width: 550px) {
+  .paper {
+    --stub: 19%;
+    grid-template-columns: 1fr var(--stub);
+    grid-template-rows: auto auto;
+  }
+  .paper::before { grid-area: 1 / 1 / -1 / 2; mask-image: linear-gradient(165deg, transparent 24%, black); }
+  .copy { padding: 22px 6cqw 0; gap: 9px; }
+  .title { font-size: clamp(46px, 13cqw, 60px); }
+  .flight { grid-area: 2 / 1; width: 94%; margin: 4px 0 12px; }
+  .flight text { font-size: 27px; }
+  .flight > path { stroke-width: 3.5px; }
+  .stub { grid-area: 1 / 2 / -1 / 3; padding: 0; }
+  .stub svg { width: 57%; }
+  .stub::after { top: auto; height: 20%; width: 60%; right: 20%; bottom: 8%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pass:focus-visible .paper { transform: translateY(-4px); }
+  .pass:focus-visible .stub svg { transform: translateX(10%); }
+  @media (hover: hover) {
+    .pass:hover .paper { transform: translateY(-4px); }
+    .pass:hover .stub svg { transform: translateX(10%); }
+  }
+  .pass:active .paper { transform: scale(.985); }
+}
+
+:global([data-theme="dark"]) .pass { --paper: #edeae1; }
+:global([data-verse]) .pass { filter: drop-shadow(5px 5px var(--misprint-a)); }
