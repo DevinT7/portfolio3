@@ -9,7 +9,7 @@
   align-items: center;
   gap: clamp(14px, 1.6vw, 22px);
 }
-.header { justify-content: space-between; margin-bottom: 1rem; }
+.header { justify-content: space-between; }
 .heading {
   font-size: clamp(20px, 2.45vw, 32px);
   font-weight: 700;

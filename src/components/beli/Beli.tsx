@@ -13,19 +13,16 @@ export function Beli() {
   });
 
   return (
-    <section id="beli" aria-labelledby="beli-label" className={`mt-16 md:mt-28 ${styles.beli}`}>
-      <div className="rise mb-6 md:mb-8" data-reveal>
-        <div className={styles.header}>
-          <h2 id="beli-label" className={styles.heading}>
-            <span className={styles.wordmark}><span className="sr-only">Beli</span></span>
-            My restaurant rankings
-          </h2>
-          <span className="label">
-            {places.length} {places.length === 1 ? "place" : "places"}
-            {cities.size > 0 && ` · ${cities.size} ${cities.size === 1 ? "city" : "cities"}`}
-          </span>
-        </div>
-        <span className="chapter-rule block h-[2px] bg-accent" aria-hidden />
+    <section id="beli" aria-labelledby="beli-label" className={styles.beli}>
+      <div className={`rise mb-6 md:mb-8 ${styles.header}`} data-reveal>
+        <h3 id="beli-label" className={styles.heading}>
+          <span className={styles.wordmark}><span className="sr-only">Beli</span></span>
+          My restaurant rankings
+        </h3>
+        <span className="label">
+          {places.length} {places.length === 1 ? "place" : "places"}
+          {cities.size > 0 && ` · ${cities.size} ${cities.size === 1 ? "city" : "cities"}`}
+        </span>
       </div>
       <Rankings places={places} />
     </section>

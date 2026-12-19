@@ -1,4 +1,3 @@
-import { Chapter } from "@/components/Chapter";
 import { site } from "@/content/site";
 import { findMedia } from "@/lib/media";
 import { OrderRail } from "./OrderRail";
@@ -12,8 +11,12 @@ export function Kitchen() {
 
   if (!recipes.length) return null;
   return (
-    <Chapter id="kitchen-label" title="Kitchen" note={<span className={styles.count}>Recipes · {recipes.length}</span>}>
+    <section aria-labelledby="kitchen-label">
+      <div className="rise mb-6 flex items-baseline justify-between gap-6 md:mb-8" data-reveal>
+        <h3 id="kitchen-label" className="display scroll-mt-20 text-[clamp(1.5rem,2.6vw,2rem)]">Kitchen</h3>
+        <span className={`label ${styles.count}`}>Recipes · {recipes.length}</span>
+      </div>
       <OrderRail recipes={recipes} />
-    </Chapter>
+    </section>
   );
 }
