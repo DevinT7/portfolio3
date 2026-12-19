@@ -6,6 +6,8 @@ import { PageTransition } from "@/components/PageTransition";
 import { SiteDock } from "@/components/SiteDock";
 import { Explore } from "@/components/Explore";
 import { Music } from "@/components/music/Music";
+import { Beli } from "@/components/beli/Beli";
+import { restaurants } from "@/content/restaurants";
 import { Kitchen } from "@/components/kitchen/Kitchen";
 import { Chapter } from "@/components/Chapter";
 import { site } from "@/content/site";
@@ -39,14 +41,27 @@ export default function About() {
       <SiteDock current="about" />
 
       {/* The first chapter sits under the heading's own bottom padding, not a chapter gap on top of it. */}
-      <main className="flex-1 [&>section:first-child+section]:mt-0">
-        <section className="pt-10 pb-12 md:pt-16 md:pb-16">
+      <main className="flex-1 [&>section:first-child+section]:mt-0 [&_h2]:scroll-mt-20">
+        <section className="flex flex-wrap items-baseline justify-between gap-4 pt-10 pb-12 md:pt-16 md:pb-16">
           <h1 className="display rise text-[clamp(3rem,6.5vw,5rem)]" data-reveal>
             About
           </h1>
+          <nav aria-label="About sections" className="rise flex flex-wrap gap-x-5 md:gap-x-7" data-reveal>
+            {[
+              ["music-label", "Music"],
+              ...(restaurants.length ? [["beli", "Beli"]] : []),
+              ["travel-label", "Travel"],
+              ...(site.about.kitchen.length ? [["kitchen-label", "Kitchen"]] : []),
+            ].map(([id, label]) => (
+              <a key={id} href={`#${id}`} className="label inline-flex min-h-11 items-center gap-1 text-fg hover:text-accent">
+                {label} <span aria-hidden className="text-accent">↓</span>
+              </a>
+            ))}
+          </nav>
         </section>
 
         <Music />
+        <Beli />
         <Chapter id="travel-label" title="Travel" note={`Been to · ${places.length}`}>
           <Explore photos={photos} places={places} />
         </Chapter>

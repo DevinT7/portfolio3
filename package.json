@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "import:beli": "node scripts/import-beli.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.130.0",

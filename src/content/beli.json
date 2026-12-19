@@ -1,0 +1,104 @@
+{
+  "importedAt": "2026-12-19",
+  "places": [
+    {
+      "id": "whipped-bakery-and-cafe",
+      "name": "Whipped Bakery & Cafe",
+      "city": "Leander",
+      "cuisine": "Bakery",
+      "score": 10,
+      "visited": "2026-12",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Whipped+Bakery+%26+Cafe&query_place_id=ChIJUWBDzrItW4YRuUomNq7TsnM"
+    },
+    {
+      "id": "sangam-chettinad-indian-cuisine",
+      "name": "Sangam Chettinad Indian Cuisine",
+      "city": "Austin",
+      "neighborhood": "Milwood",
+      "cuisine": "Indian",
+      "score": 10,
+      "visited": "2026-12",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sangam+Chettinad+Indian+Cuisine&query_place_id=ChIJawtEPQfNRIYRUvVlYCf-IyY"
+    },
+    {
+      "id": "fonda-san-miguel",
+      "name": "Fonda San Miguel",
+      "city": "Austin",
+      "neighborhood": "Allandale",
+      "cuisine": "Mexican",
+      "score": 9.7,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Fonda+San+Miguel&query_place_id=ChIJc7Guu_XKRIYRSxDQUZwxkns"
+    },
+    {
+      "id": "sushi-warriors",
+      "name": "Sushi Warriors",
+      "city": "Austin",
+      "neighborhood": "Triangle State",
+      "cuisine": "Sushi",
+      "score": 9.2,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sushi+Warriors&query_place_id=ChIJkw1xKCXLRIYRSzBs9EW39Pg"
+    },
+    {
+      "id": "the-pizza-press",
+      "name": "The Pizza Press",
+      "city": "Austin",
+      "neighborhood": "Central Austin",
+      "cuisine": "Pizza",
+      "score": 8.9,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Pizza+Press&query_place_id=ChIJO2sMhHi1RIYRFgYG7hgl-6Y"
+    },
+    {
+      "id": "salt-and-straw",
+      "name": "Salt & Straw",
+      "city": "Seattle",
+      "neighborhood": "Pike/Pine",
+      "cuisine": "Ice Cream",
+      "score": 8.9,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Salt+%26+Straw&query_place_id=ChIJ__8DfstqkFQR_cgIxwcjzG8"
+    },
+    {
+      "id": "machi-sushi",
+      "name": "Machi Sushi",
+      "city": "Austin",
+      "neighborhood": "Greater South River City",
+      "cuisine": "Japanese",
+      "score": 8.5,
+      "visited": "2026-12",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Machi+Sushi&query_place_id=ChIJZ6z4jbe1RIYR5mH_PDKq6HI"
+    },
+    {
+      "id": "le-panier",
+      "name": "Le Panier",
+      "city": "Seattle",
+      "neighborhood": "Pike Place Market",
+      "cuisine": "Bakery",
+      "score": 8.4,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Le+Panier&query_place_id=ChIJSZYmxLJqkFQRw_JlbdtkVBE"
+    },
+    {
+      "id": "taqueria-de-diez-d-10",
+      "name": "Taqueria De Diez (D/10)",
+      "city": "Austin",
+      "neighborhood": "Downtown Austin",
+      "cuisine": "Tacos",
+      "score": 8.2,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Taqueria+De+Diez+%28D%2F10%29&query_place_id=ChIJDSfb3Dq1RIYR6BUfB7JSNRU"
+    },
+    {
+      "id": "jacks-fish-spot",
+      "name": "Jack's Fish Spot",
+      "city": "Seattle",
+      "neighborhood": "Downtown Seattle",
+      "cuisine": "Seafood",
+      "score": 8,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Jack%27s+Fish+Spot&query_place_id=ChIJmbBY97JqkFQR4ok9vvlmBpw"
+    }
+  ]
+}
