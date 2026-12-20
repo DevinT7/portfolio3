@@ -28,9 +28,9 @@ export function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="group -my-2 inline-flex origin-left items-baseline gap-3 py-2 text-left text-[clamp(1.25rem,2.6vw,2rem)] font-medium tracking-tight transition-transform duration-300 ease-[var(--ease-out)] hover:scale-[1.04] focus-visible:scale-[1.04]"
+      className="group -my-2 inline-flex w-fit max-w-full origin-left flex-wrap items-baseline gap-x-2 gap-y-1 py-2 text-left text-[clamp(1rem,5vw,1.25rem)] font-medium tracking-tight transition-transform duration-300 ease-[var(--ease-out)] sm:hover:scale-[1.04] sm:focus-visible:scale-[1.04] sm:gap-x-3 sm:text-[clamp(1.25rem,2.6vw,2rem)]"
     >
-      <span className="relative">
+      <span className="relative wrap-anywhere">
         {email}
         {copied && <span aria-hidden className="copy-sweep absolute inset-x-0 -bottom-1 h-0.5 bg-accent" style={{ "--hold": `${HOLD}ms` } as React.CSSProperties} />}
       </span>
