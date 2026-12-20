@@ -1,0 +1,109 @@
+.switcher {
+  display: flex;
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+
+.switcher button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.switcher button:hover { color: var(--accent); }
+.switcher button[aria-pressed="true"] {
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
+}
+
+.card { display: block; }
+.frame {
+  display: block;
+  aspect-ratio: 548 / 338;
+  border-radius: 18px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.ibm { background: linear-gradient(120deg, #03185e, #063cb7 54%, #318aff); }
+.interval { background: linear-gradient(130deg, #fae0c5, #efa77f); }
+.ctm { background: linear-gradient(135deg, #bddfdd, #97b8d6); }
+.refind { background: linear-gradient(125deg, #c7bfe9, #e5dbf7); }
+
+.dashboard {
+  width: 88%;
+  height: auto;
+  border-radius: 1.1cqw;
+  box-shadow: 0 3cqw 5cqw -1cqw rgb(34 19 66 / 28%);
+}
+
+.phones {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3.4%;
+  transform: translate(1%, 4%) rotate(9deg);
+}
+
+.interval .phones { transform: translate(2.5%, 3%) rotate(-11deg); }
+.phone {
+  position: relative;
+  width: 33%;
+  aspect-ratio: 0.46;
+  border-radius: 18% / 8.3%;
+  overflow: hidden;
+  transform: translateY(14%);
+  box-shadow:
+    0 0 0 0.75cqw #171615,
+    0 0 0 1.1cqw #c1b8ae,
+    0 0 0 1.36cqw #635e59,
+    0 2.3cqw 5cqw rgb(50 30 20 / 25%);
+}
+
+.phone + .phone { transform: translateY(-14%); }
+
+:global(:root[data-theme="dark"]) .art { filter: brightness(.86); }
+:global(:root[data-verse]) .frame {
+  border: 3px solid var(--fg);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 var(--fg);
+}
+
+:global(:root[data-verse]) .frame .art img { outline: none; }
+:global(:root[data-verse]) .switcher {
+  border: 2px solid var(--fg);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--fg);
+}
+
+:global(:root[data-verse]) .switcher button {
+  border-radius: 0;
+  box-shadow: none;
+}
+:global(:root[data-verse]) .switcher button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.card:is(:hover, :focus-visible) .arrow { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .art, .arrow { transition: transform .6s var(--ease-out); }
+  .card:is(:hover, :focus-visible) .art { transform: scale(1.035); }
+  .card:is(:hover, :focus-visible) .arrow { transform: translate(2px, -2px); }
+}

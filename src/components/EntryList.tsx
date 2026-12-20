@@ -12,18 +12,21 @@ import type { Entry } from "@/content/site";
  * (see <Sheet />) via the URL hash.
  */
 const SIZES = {
-  lg: { name: "text-[clamp(2rem,4.6vw,3.75rem)]", pad: "md:py-5", delay: "500ms" },
-  md: { name: "text-[clamp(1.75rem,3.4vw,2.75rem)]", pad: "md:py-4", delay: "0ms" },
-  sm: { name: "text-[clamp(1.5rem,2.8vw,2.25rem)]", pad: "md:py-3.5", delay: "0ms" },
+  lg: { name: "text-[clamp(2rem,4.6vw,3.75rem)]", pad: "md:py-5" },
+  md: { name: "text-[clamp(1.75rem,3.4vw,2.75rem)]", pad: "md:py-4" },
+  sm: { name: "text-[clamp(1.5rem,2.8vw,2.25rem)]", pad: "md:py-3.5" },
 } as const;
 
 export function EntryList({
   items,
   size = "lg",
+  reveal = true,
 }: {
   items: Entry[];
   /** Name size: lg for Work, md for Projects, sm for Leadership. */
   size?: keyof typeof SIZES;
+  /** Disable when mounted inside an already revealed section. */
+  reveal?: boolean;
 }) {
   const [active, setActive] = useState<number | null>(null);
   const rule = useRef<SVGLineElement>(null);
@@ -88,7 +91,7 @@ export function EntryList({
       {items.map((w, i) => {
         const dim = active !== null && active !== i;
         return (
-          <li key={w.id} className="rise border-t border-line" data-reveal style={{ "--i": i, "--d": SIZES[size].delay } as React.CSSProperties}>
+          <li key={w.id} className={`border-t border-line ${reveal ? "rise" : ""}`} data-reveal={reveal || undefined} style={{ "--i": i } as React.CSSProperties}>
             <a
               href={`#${w.id}`}
               onPointerEnter={() => setActive(i)}

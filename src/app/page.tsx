@@ -10,6 +10,7 @@ import { PageTransition } from "@/components/PageTransition";
 import { GithubActivity } from "@/components/GithubActivity";
 import { Wipe } from "@/components/Wipe";
 import { EntryList } from "@/components/EntryList";
+import { SelectedWork } from "@/components/SelectedWork";
 import { Thumb } from "@/components/Thumb";
 import { Intro } from "@/components/Intro";
 import { NavOrigin } from "@/components/NavOrigin";
@@ -34,9 +35,10 @@ const facts: [string, React.ReactNode][] = [
 export default function Home() {
   const withMedia = <T extends { id: string }>(list: T[], offset: number) =>
     list.map((e, i) => ({ ...e, found: findMedia(`work/${e.id}`), logo: findMedia(`logo/${e.id}`), tint: i + offset }));
-  const work = withMedia(site.work, 0);
-  const projects = withMedia(site.projects, site.work.length);
-  const leadership = withMedia(site.leadership, site.work.length + site.projects.length);
+  const entries = withMedia([...site.work, ...site.projects], 0);
+  const work = ["ibm", "interval", "ctm", "refind"].flatMap((id) => entries.filter((entry) => entry.id === id));
+  const projects = entries.filter((entry) => !work.includes(entry));
+  const leadership = withMedia(site.leadership, entries.length);
   const photo = findMedia("me");
 
   return (
@@ -92,15 +94,7 @@ export default function Home() {
             <GithubActivity />
           </div>
 
-          <section aria-labelledby="work-label">
-            <div className="rise mb-4 flex items-baseline justify-between" data-reveal style={{ "--d": "450ms" } as React.CSSProperties}>
-              <h2 id="work-label" className="section-title display text-[clamp(1.5rem,2.6vw,2rem)]">
-                Work
-              </h2>
-              <span className="label">{String(work.length).padStart(2, "0")}</span>
-            </div>
-            <EntryList items={work} />
-          </section>
+          <SelectedWork items={work} />
 
           <section aria-labelledby="projects-label" className="mt-16 md:mt-20">
             <div className="rise mb-4 flex items-baseline justify-between" data-reveal>
