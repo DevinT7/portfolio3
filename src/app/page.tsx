@@ -60,7 +60,8 @@ export default function Home() {
         <main className="flex-1">
           <section className="grid gap-8 pt-8 pb-10 md:pt-12 md:pb-12 lg:grid-cols-12 lg:items-stretch">
             <div className="flex flex-col justify-between gap-12 lg:col-span-8">
-              <h1 className="hero-name display text-[clamp(3rem,6.5vw,5rem)]">
+              {/* Clip the sliding name at the page edges, leaving the gutters visible during the wipe. */}
+              <h1 className="hero-name display -mx-4 overflow-x-clip px-4 text-[clamp(3rem,6.5vw,5rem)] md:-mx-8 md:px-8">
                 <span className="block">
                   <Wipe delay={100}>Devin</Wipe>
                 </span>
