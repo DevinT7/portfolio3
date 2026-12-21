@@ -3,6 +3,8 @@ import { findMedia } from "@/lib/media";
 import { Rankings } from "./Rankings";
 import styles from "./Beli.module.css";
 
+const FEATURED = 10;
+
 export function Beli() {
   if (!restaurants.length) return null;
 
@@ -11,6 +13,9 @@ export function Beli() {
     const media = findMedia(`kitchen/places/${place.id}`);
     return { ...place, photo: media && !media.video ? media.url : null };
   });
+  // Lead with the best places that have a picture. Everything else is under "See all".
+  const pictured = places.filter((place) => place.photo);
+  const top = (pictured.length ? pictured : places).slice(0, FEATURED);
 
   return (
     <section id="beli" aria-labelledby="beli-label" className={styles.beli}>
@@ -24,7 +29,7 @@ export function Beli() {
           {cities.size > 0 && ` · ${cities.size} ${cities.size === 1 ? "city" : "cities"}`}
         </span>
       </div>
-      <Rankings places={places} />
+      <Rankings top={top} all={places} />
     </section>
   );
 }

@@ -114,14 +114,46 @@
 .row .copy { font-size: 14px; color: var(--muted); }
 .row .copy strong { font-size: clamp(18px, 1.65vw, 23px); color: var(--fg); }
 
+/* No picture on Beli: its app icon instead, cropped just inside the icon's own rounded corners. */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  background: #fff url("/beli.webp") center / 112% no-repeat;
+}
+
+/* "See all" sits in the list as one more row, so its columns match the places above. */
+.row .mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: none; }
+.row .mosaic .photo { width: auto; border-radius: 0; }
+.arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.8em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: clamp(15px, 1.35vw, 18px);
+  transition: transform .45s var(--ease-out), background .2s;
+}
+
 @media (hover: hover) {
+  .more:hover .arrow { transform: translateX(4px); background: var(--accent); }
   .place:hover .photo img { transform: scale(1.06); }
   .feature .place:hover .rank { transform: rotate(0) scale(1.08); }
   .row .place:hover strong, .actions a:hover { color: var(--accent); }
-  .viewer button:hover { background: var(--fg); color: var(--bg); }
+  :is(.actions button, .close):hover { background: var(--fg); color: var(--bg); }
 }
 
 :global(html):has(.viewer[open]) { overflow: hidden; }
+.viewer.directory { width: min(640px, 94vw); overflow: hidden; }
+.sheet { display: flex; flex-direction: column; max-height: 92dvh; }
+.bar { position: relative; flex: none; padding: 24px 74px 20px clamp(18px, 4vw, 26px); border-bottom: 1px solid var(--line); }
+.bar h3 { font-size: clamp(22px, 4vw, 28px); font-weight: 700; letter-spacing: -.04em; line-height: 1.06; }
+.sheet ul { overflow-y: auto; overscroll-behavior: contain; padding: 0 clamp(18px, 4vw, 26px); }
+.sheet .row:last-child { border-bottom: 0; }
 .viewer {
   margin: auto;
   width: min(520px, 94vw);
@@ -134,8 +166,8 @@
 .viewer[open] { animation: arrive .35s var(--ease-out); }
 @keyframes arrive { from { opacity: 0; transform: translateY(12px) scale(.98); } }
 .detail { --pad: clamp(18px, 4vw, 26px); }
-.viewer .photo { display: block; height: clamp(150px, 92dvh - 285px, min(100vw, 520px)); }
-.viewer button {
+.detail .photo { display: block; height: clamp(150px, 92dvh - 285px, min(100vw, 520px)); }
+:is(.actions button, .close) {
   display: grid;
   place-items: center;
   width: 44px;
@@ -171,9 +203,9 @@
   .info { min-height: 168px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .photo img, .feature .rank { transition: none; }
+  .photo img, .feature .rank, .arrow { transition: none; }
   .viewer[open] { animation: none; }
 }
 :global([data-verse]) .feature .place { border: 3px solid var(--fg); border-radius: 0; box-shadow: var(--ink-lines-sm); }
 :global([data-verse]) .rank { font-weight: 700; }
-:global([data-verse]) .score { background: #ffe45c; color: #141218; border-color: #141218; }
+:global([data-verse]) .score, :global([data-verse]) .arrow { background: #ffe45c; color: #141218; border-color: #141218; }

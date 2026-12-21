@@ -21,6 +21,26 @@
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sangam+Chettinad+Indian+Cuisine&query_place_id=ChIJawtEPQfNRIYRUvVlYCf-IyY"
     },
     {
+      "id": "bjs-restaurant-and-brewhouse",
+      "name": "BJ's Restaurant & Brewhouse",
+      "city": "Austin",
+      "neighborhood": "North Burnet",
+      "cuisine": "Pizza",
+      "score": 10,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=BJ%27s+Restaurant+%26+Brewhouse&query_place_id=ChIJVS_jWYbLRIYR5KzHw77oJt0"
+    },
+    {
+      "id": "terry-blacks-barbecue",
+      "name": "Terry Black's Barbecue",
+      "city": "Austin",
+      "neighborhood": "Bouldin Creek",
+      "cuisine": "American",
+      "score": 9.9,
+      "visited": "2026-06",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Terry+Black%27s+Barbecue&query_place_id=ChIJZSqCDhu1RIYRx1iRoCvCOsA"
+    },
+    {
       "id": "fonda-san-miguel",
       "name": "Fonda San Miguel",
       "city": "Austin",
@@ -29,6 +49,36 @@
       "score": 9.7,
       "visited": "2026-11",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Fonda+San+Miguel&query_place_id=ChIJc7Guu_XKRIYRSxDQUZwxkns"
+    },
+    {
+      "id": "chat-patta-austin",
+      "name": "Chat Patta Austin",
+      "city": "Austin",
+      "neighborhood": "Central Austin",
+      "cuisine": "Indian",
+      "score": 9.6,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Chat+Patta+Austin&query_place_id=ChIJSaMh6NK1RIYRB1khsqdgFcY"
+    },
+    {
+      "id": "foxhole-culinary-tavern",
+      "name": "Foxhole Culinary Tavern",
+      "city": "Austin",
+      "neighborhood": "Avery Ranch-Lakeline",
+      "cuisine": "American",
+      "score": 9.5,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Foxhole+Culinary+Tavern&query_place_id=ChIJ0UOsZ6YyW4YRvJOluW28qtQ"
+    },
+    {
+      "id": "oumi-sushi-all-you-can-eat",
+      "name": "Oumi Sushi All You Can Eat",
+      "city": "Austin",
+      "neighborhood": "Avery Ranch-Lakeline",
+      "cuisine": "Sushi",
+      "score": 9.4,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Oumi+Sushi+All+You+Can+Eat&query_place_id=ChIJp5FWf6UyW4YRUGa5msC_RZ0"
     },
     {
       "id": "sushi-warriors",
@@ -51,6 +101,26 @@
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Salt+%26+Straw&query_place_id=ChIJ__8DfstqkFQR_cgIxwcjzG8"
     },
     {
+      "id": "round-rock-donuts",
+      "name": "Round Rock Donuts",
+      "city": "Round Rock",
+      "neighborhood": "Round Rock Original Plat",
+      "cuisine": "Donuts",
+      "score": 9.2,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Round+Rock+Donuts&query_place_id=ChIJo34oxZTRRIYRGJYLjuMUn8I"
+    },
+    {
+      "id": "pinthouse-pizza",
+      "name": "Pinthouse Pizza",
+      "city": "Austin",
+      "neighborhood": "Brentwood",
+      "cuisine": "Pizza",
+      "score": 9.1,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Pinthouse+Pizza&query_place_id=ChIJV7paB2HKRIYR5I0plWFqp18"
+    },
+    {
       "id": "the-pizza-press",
       "name": "The Pizza Press",
       "city": "Austin",
@@ -59,6 +129,25 @@
       "score": 9,
       "visited": "2026-11",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Pizza+Press&query_place_id=ChIJO2sMhHi1RIYRFgYG7hgl-6Y"
+    },
+    {
+      "id": "cabo-bobs-burritos",
+      "name": "Cabo Bob's Burritos",
+      "city": "Austin",
+      "neighborhood": "West Campus",
+      "cuisine": "Mexican",
+      "score": 8.9,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Cabo+Bob%27s+Burritos&query_place_id=ChIJVc1oAH-1RIYRfAcUl7aZFEQ"
+    },
+    {
+      "id": "no-1-noodles",
+      "name": "No.1 Noodles",
+      "city": "Plano",
+      "cuisine": "Chinese",
+      "score": 8.7,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=No.1+Noodles&query_place_id=ChIJE_LSegAZTIYRzOnrz1MAVn0"
     },
     {
       "id": "machi-sushi",
@@ -71,6 +160,16 @@
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Machi+Sushi&query_place_id=ChIJZ6z4jbe1RIYR5mH_PDKq6HI"
     },
     {
+      "id": "north-italia",
+      "name": "North Italia",
+      "city": "Austin",
+      "neighborhood": "Downtown Austin",
+      "cuisine": "Italian",
+      "score": 8.5,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=North+Italia&query_place_id=ChIJ91TWEw-1RIYR-SXBulV0iyk"
+    },
+    {
       "id": "le-panier",
       "name": "Le Panier",
       "city": "Seattle",
@@ -79,6 +178,26 @@
       "score": 8.4,
       "visited": "2026-11",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Le+Panier&query_place_id=ChIJSZYmxLJqkFQRw_JlbdtkVBE"
+    },
+    {
+      "id": "paprika-atx",
+      "name": "Paprika ATX",
+      "city": "Austin",
+      "neighborhood": "Highland",
+      "cuisine": "Taqueria",
+      "score": 8.4,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Paprika+ATX&query_place_id=ChIJ7-vwx-czW4YRMebcM7Jf0-Y"
+    },
+    {
+      "id": "midnight-cravingz",
+      "name": "Midnight Cravingz",
+      "city": "Austin",
+      "neighborhood": "Central Austin",
+      "cuisine": "Dessert",
+      "score": 8.4,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Midnight+Cravingz&query_place_id=ChIJfYQu2_y1RIYRojvRGN8s52M"
     },
     {
       "id": "taqueria-de-diez-d-10",
@@ -99,6 +218,130 @@
       "score": 8.1,
       "visited": "2026-11",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Jack%27s+Fish+Spot&query_place_id=ChIJmbBY97JqkFQR4ok9vvlmBpw"
+    },
+    {
+      "id": "gyro-boss",
+      "name": "Gyro Boss",
+      "city": "Lake Forest Park",
+      "cuisine": "Mediterranean",
+      "score": 8,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Gyro+Boss&query_place_id=ChIJcXYh9NERkFQRdJqveWvmcM0"
+    },
+    {
+      "id": "piada-italian-street-food",
+      "name": "Piada Italian Street Food",
+      "city": "College Station",
+      "cuisine": "Italian",
+      "score": 7.8,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Piada+Italian+Street+Food&query_place_id=ChIJmb50i5SDRoYR_Q9QjI96P6c"
+    },
+    {
+      "id": "torchys-tacos",
+      "name": "Torchy's Tacos",
+      "city": "Cedar Park",
+      "cuisine": "Mexican",
+      "score": 7.7,
+      "visited": "2026-12",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Torchy%27s+Tacos&query_place_id=ChIJ3fhWWeAsW4YRRAQLRAew5CY"
+    },
+    {
+      "id": "ramen512",
+      "name": "Ramen512",
+      "city": "Cedar Park",
+      "cuisine": "Japanese",
+      "score": 7.6,
+      "visited": "2026-12",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ramen512&query_place_id=ChIJRWE5_7gtW4YRdyz3CrwT6Mw"
+    },
+    {
+      "id": "mochinut",
+      "name": "Mochinut",
+      "city": "Austin",
+      "neighborhood": "Avery Ranch-Lakeline",
+      "cuisine": "Donuts",
+      "score": 7.5,
+      "visited": "2026-12",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Mochinut&query_place_id=ChIJA9J5c0MzW4YRB-Kj-BVJmzY"
+    },
+    {
+      "id": "hillcrest-bakery",
+      "name": "Hillcrest Bakery",
+      "city": "Bothell",
+      "cuisine": "Bakery",
+      "score": 7.5,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hillcrest+Bakery&query_place_id=ChIJeWt_smsOkFQRPgcplKe2T6w"
+    },
+    {
+      "id": "via-313",
+      "name": "Via 313",
+      "city": "Austin",
+      "neighborhood": "South Austin",
+      "cuisine": "Pizza",
+      "score": 7.5,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Via+313&query_place_id=ChIJ729lDAC1RIYRuRxHKiWSq2Q"
+    },
+    {
+      "id": "titayas-thai-cuisine",
+      "name": "Titaya's Thai Cuisine",
+      "city": "Austin",
+      "neighborhood": "North Loop",
+      "cuisine": "Thai",
+      "score": 7.3,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Titaya%27s+Thai+Cuisine&query_place_id=ChIJefewZELKRIYRVTveugvXTjY"
+    },
+    {
+      "id": "hopdoddy-burger-bar",
+      "name": "Hopdoddy Burger Bar",
+      "city": "Cedar Park",
+      "cuisine": "Burgers",
+      "score": 7.2,
+      "visited": "2026-12",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hopdoddy+Burger+Bar&query_place_id=ChIJY9LpUektW4YRGbzTSkhHaK4"
+    },
+    {
+      "id": "wu-chow-downtown",
+      "name": "WU Chow - Downtown",
+      "city": "Austin",
+      "neighborhood": "Civic District",
+      "cuisine": "Chinese",
+      "score": 7.1,
+      "visited": "2026-12",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=WU+Chow+-+Downtown&query_place_id=ChIJL3w-vA61RIYR8bQpaPieF1U"
+    },
+    {
+      "id": "pd-thai-restaurant",
+      "name": "PD Thai Restaurant",
+      "city": "Austin",
+      "neighborhood": "Central Austin",
+      "cuisine": "Thai",
+      "score": 7,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PD+Thai+Restaurant&query_place_id=ChIJF1kf7X_KRIYR_T5-iRSzam4"
+    },
+    {
+      "id": "thai-lada",
+      "name": "Thai Lada",
+      "city": "Austin",
+      "neighborhood": "Jefferson Center",
+      "cuisine": "Thai",
+      "score": 6.8,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Thai+Lada&query_place_id=ChIJAWWrG3PNRIYRBGGPI0ZdnQM"
+    },
+    {
+      "id": "chilantro",
+      "name": "Chi'Lantro",
+      "city": "Austin",
+      "neighborhood": "North Burnet",
+      "cuisine": "Korean",
+      "score": 6.7,
+      "visited": "2026-11",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Chi%27Lantro&query_place_id=ChIJG8AHLHXMRIYRvC_X9N8RCiI"
     }
   ]
 }

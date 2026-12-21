@@ -3,10 +3,11 @@
 // 1. Export your own Beli list (https://github.com/thedavidweng/beli-cli):
 //      beli auth login
 //      beli export --out ~/beli-export
-// 2. Import the places you want on the site:
-//      node scripts/import-beli.mjs ~/beli-export [--min 8] [--limit 12] [--notes] [--keep-no-photo]
+// 2. Import them:
+//      node scripts/import-beli.mjs ~/beli-export [--min 7] [--limit 50] [--notes]
 //
-// By default it keeps places scored --min or higher that have a photo, best first, up to --limit.
+// By default it keeps every place you've scored, best first. The page features the top ones that
+// have a photo and lists the rest under "See all".
 // Notes stay private unless you pass --notes. Run it again whenever your list changes:
 // it replaces beli.json and the photos. Hand tweaks (crop, hiding a place) live in restaurants.ts.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -22,15 +23,15 @@ const option = (name, fallback) => {
 const source = args.find((arg, i) => !arg.startsWith("--") && !args[i - 1]?.match(/^--(min|limit)$/));
 
 if (!source) {
-  console.error("Usage: node scripts/import-beli.mjs <beli-export-dir|export.json> [--min 8] [--limit 12] [--notes] [--keep-no-photo]");
+  console.error("Usage: node scripts/import-beli.mjs <beli-export-dir|export.json> [--min 7] [--limit 50] [--notes]");
   process.exit(1);
 }
 
 const exportFile = statSync(source).isDirectory() ? path.join(source, "export.json") : source;
 const exportDir = path.dirname(exportFile);
 const data = JSON.parse(readFileSync(exportFile, "utf8"));
-const min = option("min", 8);
-const limit = option("limit", 12);
+const min = option("min", 0);
+const limit = option("limit", Infinity);
 
 const IMAGE = /\.(jpe?g|png|webp|avif)$/i;
 const slug = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
@@ -65,7 +66,6 @@ const visited = (place) => place.latest_visit_date ?? [...(place.visit_dates ?? 
 const ranked = (data.places ?? [])
   .filter((place) => typeof place.score === "number" && place.score >= min)
   .map((place) => ({ place, photo: photoFor(place) }))
-  .filter(({ photo }) => photo || flag("keep-no-photo"))
   .sort((a, b) => b.place.score - a.place.score || String(visited(b.place)).localeCompare(String(visited(a.place))))
   .slice(0, limit);
 
@@ -105,5 +105,5 @@ const out = path.join(process.cwd(), "src/content/beli.json");
 writeFileSync(out, JSON.stringify({ importedAt: new Date().toISOString().slice(0, 10), places }, null, 2) + "\n");
 
 const total = data.places?.length ?? 0;
-console.log(`Imported ${places.length} of ${total} places (score ≥ ${min}${flag("keep-no-photo") ? "" : ", with a photo"}).`);
+console.log(`Imported ${places.length} of ${total} places, ${ranked.filter(({ photo }) => photo).length} with a photo.`);
 for (const p of places) console.log(`  ${p.score.toFixed(1)}  ${p.name}${p.city ? `, ${p.city}` : ""}`);
