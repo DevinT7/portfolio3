@@ -127,12 +127,13 @@ type PortfolioSectionProps = {
   title: string;
   labelId: string;
   items: PortfolioEntry[];
+  defaultView?: keyof typeof views;
   listSize?: "lg" | "md";
   className?: string;
 };
 
-export function PortfolioSection({ title, labelId, items, listSize, className }: PortfolioSectionProps) {
-  const [view, setView] = useState("Grid");
+export function PortfolioSection({ title, labelId, items, defaultView = "Grid", listSize, className }: PortfolioSectionProps) {
+  const [view, setView] = useState<string>(defaultView);
 
   // Recalculate the scroll positions of Projects and Leadership after a layout change.
   useEffect(() => {

@@ -95,7 +95,14 @@ export default function Home() {
           </div>
 
           <PortfolioSection labelId="work-label" title="Selected work" items={work} />
-          <PortfolioSection labelId="projects-label" title="Projects" items={projects} listSize="md" className="mt-16 md:mt-20" />
+          <PortfolioSection
+            labelId="projects-label"
+            title="Projects"
+            items={projects}
+            defaultView="List"
+            listSize="md"
+            className="mt-16 md:mt-20"
+          />
 
           <section aria-labelledby="leadership-label" className="mt-16 md:mt-20">
             <div className="rise mb-4 flex items-baseline justify-between" data-reveal>
