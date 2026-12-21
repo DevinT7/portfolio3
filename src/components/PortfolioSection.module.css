@@ -43,6 +43,81 @@
 .interval { background: linear-gradient(130deg, #fae0c5, #efa77f); }
 .ctm { background: linear-gradient(135deg, #bddfdd, #97b8d6); }
 .refind { background: linear-gradient(125deg, #c7bfe9, #e5dbf7); }
+.studymon { background: linear-gradient(130deg, #d3e9b8, #78b7a5); }
+.convergent { background: linear-gradient(145deg, #d3f6ff, #60c6e9 65%, #268dbd); }
+.forge { background: linear-gradient(135deg, #412135, #8c3c32 55%, #e88c50); }
+
+.pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.forge .pattern {
+  mask-image: radial-gradient(ellipse 47% 40%, transparent 33%, black);
+}
+
+.baxa-checkin { background: linear-gradient(140deg, #fde2e5, #d2b5f3); }
+.wallet {
+  position: relative;
+  width: 49%;
+  transform: rotate(-7deg);
+}
+
+.wallet::before, .wallet::after, .pass {
+  display: block;
+  border-radius: 2.5cqw;
+  box-shadow: 0 2cqw 4cqw rgb(52 23 82 / 23%);
+}
+
+.wallet::before, .wallet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #432a71;
+  transform: translate(11%, -4%) rotate(18deg);
+}
+
+.wallet::after {
+  background: #c59af7;
+  transform: translate(6%, -2%) rotate(9deg);
+}
+
+.pass {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: #fffaf3;
+}
+
+.pass::after {
+  content: "";
+  display: block;
+  height: 5cqw;
+  margin: 2.5cqw 16%;
+  background: repeating-linear-gradient(90deg, #332046 0 .4cqw, transparent .4cqw .8cqw, #332046 .8cqw 1cqw, transparent 1cqw 1.4cqw, #332046 1.4cqw 2.2cqw, transparent 2.2cqw 2.4cqw);
+}
+
+.network-green {
+  background:
+    linear-gradient(115deg, transparent 69%, #95d3e2 69% 75%, transparent 75%),
+    linear-gradient(26deg, transparent 44%, #fffdf4 44% 46%, transparent 46%),
+    repeating-linear-gradient(-18deg, #ffffffad 0 .7cqw, transparent .7cqw 9cqw),
+    repeating-linear-gradient(72deg, #ffffffad 0 .7cqw, transparent .7cqw 14cqw),
+    linear-gradient(160deg, #e2f0ce, #99d5b3);
+}
+
+.pin {
+  width: 31%;
+  padding: 1.3cqw;
+  border-radius: 50% 50% 50% 5%;
+  background: white;
+  transform: translateY(-12%) rotate(-45deg);
+  box-shadow: -2cqw 2cqw 3cqw rgb(13 80 52 / 25%);
+}
+
+.pin img { transform: rotate(45deg); }
 
 .dashboard {
   width: 88%;

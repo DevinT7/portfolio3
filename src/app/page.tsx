@@ -10,7 +10,7 @@ import { PageTransition } from "@/components/PageTransition";
 import { GithubActivity } from "@/components/GithubActivity";
 import { Wipe } from "@/components/Wipe";
 import { EntryList } from "@/components/EntryList";
-import { SelectedWork } from "@/components/SelectedWork";
+import { PortfolioSection } from "@/components/PortfolioSection";
 import { Thumb } from "@/components/Thumb";
 import { Intro } from "@/components/Intro";
 import { NavOrigin } from "@/components/NavOrigin";
@@ -94,17 +94,8 @@ export default function Home() {
             <GithubActivity />
           </div>
 
-          <SelectedWork items={work} />
-
-          <section aria-labelledby="projects-label" className="mt-16 md:mt-20">
-            <div className="rise mb-4 flex items-baseline justify-between" data-reveal>
-              <h2 id="projects-label" className="section-title display text-[clamp(1.5rem,2.6vw,2rem)]">
-                Projects
-              </h2>
-              <span className="label">{String(projects.length).padStart(2, "0")}</span>
-            </div>
-            <EntryList items={projects} size="md" />
-          </section>
+          <PortfolioSection labelId="work-label" title="Selected work" items={work} />
+          <PortfolioSection labelId="projects-label" title="Projects" items={projects} listSize="md" className="mt-16 md:mt-20" />
 
           <section aria-labelledby="leadership-label" className="mt-16 md:mt-20">
             <div className="rise mb-4 flex items-baseline justify-between" data-reveal>
