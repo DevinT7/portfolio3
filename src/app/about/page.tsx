@@ -50,7 +50,7 @@ export default function About() {
       <main className="flex-1 [&>section:first-child+section]:mt-0 [&_h2]:scroll-mt-20">
         <section className="comic-panel comic-cover flex flex-wrap items-baseline justify-between gap-4 pt-10 pb-12 md:pt-16 md:pb-16">
           {/* In the verse this is the comic's cover (see comic.css). */}
-          <p className="comic-only comic-corner">Austin, TX · Free!</p>
+          <p className="comic-only comic-corner">Austin, TX</p>
           <h1 className="display rise text-[clamp(3rem,6.5vw,5rem)]" data-reveal>
             About<span className="comic-only"> Devin!</span>
           </h1>

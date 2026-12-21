@@ -13,8 +13,6 @@
   --burst-yellow: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M50.0 3.0L59.6 14.3L73.5 9.3L76.2 23.8L90.7 26.5L85.7 40.4L97.0 50.0L85.7 59.6L90.7 73.5L76.2 76.2L73.5 90.7L59.6 85.7L50.0 97.0L40.4 85.7L26.5 90.7L23.8 76.2L9.3 73.5L14.3 59.6L3.0 50.0L14.3 40.4L9.3 26.5L23.8 23.8L26.5 9.3L40.4 14.3Z%22 fill=%22%23ffe45c%22 stroke=%22%23141218%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
   --burst-red: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M50.0 3.0L59.6 14.3L73.5 9.3L76.2 23.8L90.7 26.5L85.7 40.4L97.0 50.0L85.7 59.6L90.7 73.5L76.2 76.2L73.5 90.7L59.6 85.7L50.0 97.0L40.4 85.7L26.5 90.7L23.8 76.2L9.3 73.5L14.3 59.6L3.0 50.0L14.3 40.4L9.3 26.5L23.8 23.8L26.5 9.3L40.4 14.3Z%22 fill=%22%23e2283b%22 stroke=%22%23141218%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
   --web-strand: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 28%22 fill=%22none%22 stroke=%22%23141218%22 stroke-width=%222.4%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 5Q60 1 120 5M0 5Q15 17 30 15Q45 17 60 13Q75 17 90 15Q105 17 120 5M0 5Q15 27 30 24Q45 27 60 22Q75 27 90 24Q105 27 120 5M30 3V24M60 3V22M90 3V24%22/%3E%3C/svg%3E");
-  --city-far: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1652 200%22%3E%3Cpath d=%22M0 200V65H60V63H134V81H146V63H156V29H158V63H168V81H180V107H270V80H330V90H420V111H480V139H570V120H616V102H662V80H736V100L781 76L826 100V123H916V154H928V136H938V102H940V136H950V154H962V107H1022V60H1112V76H1202V72H1276V97H1336V105H1382V51H1442V71L1465 47L1488 71V122H1506V104H1524V70H1526V104H1544V122H1562V59H1652V200Z%22 fill=%22%238e1230%22/%3E%3C/svg%3E");
-  --city-near: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1626 200%22%3E%3Cpattern id=%22w%22 width=%2215%22 height=%2219%22 patternUnits=%22userSpaceOnUse%22%3E%3Crect x=%224%22 y=%225%22 width=%225%22 height=%228%22 fill=%22%23ffe45c%22/%3E%3C/pattern%3E%3Cpath d=%22M0 200V104H90V118H180V152H240V95H330V163H390V164H450V99H496V92H586V114H601V96H615V62H617V96H631V114H646V186H658V168H668V134H670V168H680V186H692V117H707V99H721V65H723V99H737V117H752V134H842V123L872 99L902 123V130H920V112H938V78H940V112H958V130H976V117H1022V105H1112V157L1135 133L1158 157V124L1188 100L1218 124V103H1264V162H1354V167H1444V162L1467 138L1490 162V129L1513 105L1536 129V140H1558V122H1579V88H1583V122H1604V140H1626V200Z%22 fill=%22%23141218%22/%3E%3Cpath d=%22M0 200V104H90V118H180V152H240V95H330V163H390V164H450V99H496V92H586V114H601V96H615V62H617V96H631V114H646V186H658V168H668V134H670V168H680V186H692V117H707V99H721V65H723V99H737V117H752V134H842V123L872 99L902 123V130H920V112H938V78H940V112H958V130H976V117H1022V105H1112V157L1135 133L1158 157V124L1188 100L1218 124V103H1264V162H1354V167H1444V162L1467 138L1490 162V129L1513 105L1536 129V140H1558V122H1579V88H1583V122H1604V140H1626V200Z%22 fill=%22url(%23w)%22/%3E%3C/svg%3E");
   font-family: var(--font-comic-body), var(--font-sans);
   font-weight: 700;
 }
@@ -87,6 +85,10 @@
 :root[data-verse] .comic-cover {
   --panel: #e2283b;
   --c: 26px;
+  /* Downtown Austin (scripts/build-austin.mjs): position / size of each layer. */
+  --river: 50% 100% / 100% auto no-repeat;
+  --tower: 97.5% 100% / auto 74% no-repeat;
+  --downtown: 50% 100% / 106% auto no-repeat;
   display: block;
   min-height: clamp(480px, 47vw, 590px);
   margin-top: 8px;
@@ -95,15 +97,17 @@
 /* Rays from behind Spidey, with halftone over them. */
 :root[data-verse] .comic-cover::after {
   background:
-    var(--city-near) 0 100% / auto 27% repeat-x,
-    var(--city-far) -240px 100% / auto 44% repeat-x,
+    url("/comic/riverfront.svg") var(--river),
+    url("/comic/ut-tower.svg") var(--tower),
+    url("/comic/downtown.svg") var(--downtown),
     radial-gradient(circle, rgb(20 18 24 / 0.2) 2px, transparent 2.4px) 0 0 / 10px 10px,
     repeating-conic-gradient(from 4deg at 76% 42%, #e2283b 0 8deg, #ff4b43 8deg 16deg);
 }
 :root[data-verse][data-theme="dark"] .comic-cover::after {
   background:
-    var(--city-near) 0 100% / auto 27% repeat-x,
-    var(--city-far) -240px 100% / auto 44% repeat-x,
+    url("/comic/riverfront.svg") var(--river),
+    url("/comic/ut-tower.svg") var(--tower),
+    url("/comic/downtown-night.svg") var(--downtown),
     radial-gradient(circle, rgb(255 61 85 / 0.55) 2px, transparent 2.4px) 0 0 / 10px 10px,
     repeating-conic-gradient(from 4deg at 76% 42%, #2a1258 0 8deg, #3d1a78 8deg 16deg);
 }
@@ -181,10 +185,10 @@
 .bubble-tail { position: absolute; left: 20%; bottom: -35px; width: 46px; height: 40px; overflow: visible; }
 .speaker-flip .bubble-tail { left: auto; right: 20%; transform: scaleX(-1); }
 
-:root[data-verse] .comic-page .speaker-cover { position: absolute; z-index: 1; top: 0; right: clamp(8px, 7vw, 100px); margin: 0; align-items: flex-start; flex-direction: row-reverse; gap: 0; }
-.speaker-cover .cast { width: clamp(150px, 23vw, 280px); height: auto; }
-.speaker-cover .bubble { position: absolute; right: 88%; top: 74%; width: max-content; max-width: 15ch; margin: 0; }
-.speaker-cover .bubble-tail { left: auto; right: 15%; top: -33px; bottom: auto; transform: scale(-1); }
+:root[data-verse] .comic-page .speaker-cover { position: absolute; z-index: 1; top: 0; right: clamp(8px, 11vw, 150px); margin: 0; align-items: flex-start; flex-direction: row-reverse; gap: 0; }
+.speaker-cover .cast { width: clamp(190px, 26vw, 330px); height: auto; }
+.speaker-cover .bubble { position: absolute; right: 71%; top: 82%; width: max-content; max-width: 15ch; margin: 0; }
+.speaker-cover .bubble-tail { left: auto; right: -34px; top: 26%; bottom: auto; transform: rotate(-90deg) scaleX(-1); }
 
 /* ── Sound effects ── */
 .sfx-pop, .sfx {
@@ -256,17 +260,27 @@
 
 :root[data-verse] .comic-tbc { font: 400 clamp(1.2rem, 2.6vw, 2rem)/1 var(--font-comic); letter-spacing: 0.04em; }
 
+/* On tablets the turntable (460px at most) sits in the middle, so its Spidey does too. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root[data-verse] .comic-panel .speaker-music { padding-left: calc(50% - 205px); }
+}
+
 @media (max-width: 767px) {
   /* Panels run nearly to the screen's edge so their contents keep their width. */
   :root[data-verse] .comic-page > main { margin-inline: -8px; }
   :root[data-verse] .comic-food { --a: 12px; --c: 14px; padding-bottom: 32px; }
   :root[data-verse] .comic-panel .speaker { margin-top: 14px; gap: 14px; }
-  :root[data-verse] .comic-cover { min-height: 640px; padding-top: 22px; }
+  :root[data-verse] .comic-cover {
+    min-height: 640px;
+    padding-top: 22px;
+    --river: 45% 100% / auto 15% no-repeat;
+    --tower: 5% 100% / auto 50% no-repeat;
+    --downtown: 72% 100% / auto 38% no-repeat;
+  }
   :root[data-verse] .comic-page .comic-cover h1 { font-size: clamp(5rem, 27vw, 8.4rem); }
   :root[data-verse] .comic-page .speaker-cover { top: auto; right: 10px; bottom: 112px; }
-  .speaker-cover .cast { width: 142px; }
-  .speaker-cover .bubble { right: 96%; top: 30%; }
-  .speaker-cover .bubble-tail { top: auto; right: 14%; bottom: -33px; transform: scaleX(-1); }
+  .speaker-cover .cast { width: 190px; }
+  .speaker-cover .bubble { right: 71%; top: 70%; }
   .bubble { padding: 0.9em 1.1em; }
 }
 
