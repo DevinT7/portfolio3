@@ -133,3 +133,9 @@
   overflow: hidden;
   pointer-events: none;
 }
+
+/* On the verse's comic page: hand lettering, and no soft shadow under the plane. */
+:global([data-verse]) .pass { --paper: #fff6de; filter: drop-shadow(7px 7px #141218); }
+:global([data-verse]) .title { font: 400 clamp(58px, 9.5cqw, 118px)/.9 var(--font-comic); letter-spacing: .02em; }
+:global([data-verse]) :is(.label, .count, .flight text) { font-family: var(--font-comic-body); font-weight: 700; }
+:global([data-verse]) .fold { filter: none; stroke: #141218; stroke-width: 2.5; stroke-linejoin: round; }

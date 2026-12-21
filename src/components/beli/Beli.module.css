@@ -209,3 +209,76 @@
 :global([data-verse]) .feature .place { border: 3px solid var(--fg); border-radius: 0; box-shadow: var(--ink-lines-sm); }
 :global([data-verse]) .rank { font-weight: 700; }
 :global([data-verse]) .score, :global([data-verse]) .arrow { background: #ffe45c; color: #141218; border-color: #141218; }
+
+/* On the verse's comic page (about/comic.css): the top three are one strip of panels cut by slanted
+   gutters, names are narration boxes, ranks and scores are bursts, and the rest are inked strips. */
+:global([data-verse]) .beli .heading { font-size: clamp(24px, 3vw, 40px); }
+:global([data-verse]) .feature .place { background: var(--fg); box-shadow: none; border: 0; color: #141218; align-items: end; padding: 18px; }
+:global([data-verse]) .feature .place::after { content: none; }
+:global([data-verse]) .feature .photo { inset: 5px; }
+:global([data-verse]) .photo img { outline: 0; filter: saturate(1.25) contrast(1.08); }
+:global([data-verse]) .feature .copy {
+  flex: 0 1 auto;
+  margin-right: auto;
+  padding: 9px 13px 8px;
+  background: #ffe45c;
+  border: 3px solid #141218;
+  box-shadow: 4px 4px #141218;
+  rotate: -1.5deg;
+}
+:global([data-verse]) .copy strong { font: 400 1.5em/1 var(--font-comic); letter-spacing: .025em; }
+:global([data-verse]) .feature .copy strong { font-size: clamp(21px, 2.1vw, 29px); }
+:global([data-verse]) .beli :is(.score, .rank) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font: 400 clamp(17px, 1.5vw, 20px)/1 var(--font-comic);
+  letter-spacing: .02em;
+  color: #141218;
+  background: var(--burst-yellow) center / 100% 100% no-repeat;
+}
+:global([data-verse]) .beli .score { width: 3.2em; transition: rotate .3s, scale .3s; }
+:global([data-verse]) .feature .score { font-size: clamp(20px, 1.9vw, 26px); margin: 0; }
+:global([data-verse]) .feature .rank { width: 2.5em; padding: 0; top: 14px; left: 12px; font-size: clamp(30px, 3vw, 42px); color: #fff; background-image: var(--burst-red); }
+:global([data-verse]) .feature .rank::after { content: none; }
+:global([data-verse]) .row .rank { background: none; font-size: 24px; color: var(--fg); }
+:global([data-verse]) .list > .row, :global([data-verse]) .sheet .row {
+  border: 4px solid #141218;
+  background: #fffdf6;
+  margin-bottom: 14px;
+  transition: rotate .2s, translate .2s, box-shadow .2s;
+  --fg: #141218;
+  --muted: #5d5568;
+}
+:global([data-verse]) .row .place { padding: 9px 12px; }
+:global([data-verse]) .row .photo { border-radius: 0; border: 3px solid #141218; }
+:global([data-verse]) .beli .arrow { border: 3px solid #141218; }
+:global([data-verse]) .viewer { border: 5px solid #141218; border-radius: 0; --bg: #fffdf6; --fg: #141218; --muted: #5d5568; --line: #141218; }
+:global([data-verse]) .viewer .bar { background: #ffe45c; border-bottom: 4px solid #141218; }
+:global([data-verse]) .viewer .sheet ul { padding-block: 16px; }
+:global([data-verse]) .viewer .info blockquote { font-family: var(--font-comic-body); }
+:global([data-verse]) .viewer .score { background-image: var(--burst-yellow); }
+@media (hover: hover) {
+  :global([data-verse]) .row:hover { rotate: -.7deg; translate: -3px -3px; box-shadow: 6px 6px #141218; }
+  :global([data-verse]) .place:hover .score { rotate: 14deg; scale: 1.14; }
+}
+@media (min-width: 701px) {
+  :global([data-verse]) .list { --slant: 34px; }
+  :global([data-verse]) .feature { margin-bottom: 24px; }
+  :global([data-verse]) .feature + .feature { margin-left: calc(var(--slant) * -1); }
+  :global([data-verse]) .feature .place { clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); padding-right: calc(var(--slant) + 12px); }
+  :global([data-verse]) .feature .photo { clip-path: polygon(0 0, calc(100% - 1px) 0, calc(100% - var(--slant)) 100%, 0 100%); }
+  :global([data-verse]) .feature + .feature .place { clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
+  :global([data-verse]) .feature + .feature .photo { clip-path: polygon(var(--slant) 0, calc(100% - 1px) 0, calc(100% - var(--slant)) 100%, 1px 100%); }
+  :global([data-verse]) .feature + .feature .rank { left: calc(var(--slant) + 6px); }
+  :global([data-verse]) .feature:nth-child(3) .place { clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); padding-right: 14px; }
+  :global([data-verse]) .feature:nth-child(3) .photo { clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 1px 100%); }
+}
+/* The frame is clipped, so an outline would be cut off: colour the frame itself instead. */
+:global([data-verse]) .feature .place:focus-visible { background: var(--misprint-b); outline: 0; }
+:global([data-verse]) .feature .place:focus-visible .copy { outline: 4px solid var(--misprint-b); }
+/* Nothing blurs in the verse: the page behind goes to coarse ink dots. */
+:global([data-verse]) .viewer::backdrop {
+  background: radial-gradient(circle, #141218 2.6px, transparent 3px) 0 0 / 7px 7px, rgb(20 18 24 / .6);
+  backdrop-filter: none;
+}

@@ -96,7 +96,7 @@ export function Records({ records }: { records: Track[] }) {
         {/* On phones the turntable shrinks into a now-playing row beside the title, with the player
             under both; from md up they stack as before. */}
         <div className="rise grid grid-cols-[minmax(0,42%)_1fr] items-center gap-x-5 gap-y-4 md:block lg:col-span-5" data-reveal>
-          <div className="turntable relative mx-auto aspect-square w-full max-w-[460px] rounded-[18px] md:rounded-[28px]">
+          <div className="turntable relative mx-auto aspect-square w-full max-w-[460px] rounded-[18px] md:rounded-[28px]" data-playing={playing || undefined}>
             <div className="platter absolute rounded-full" style={{ left: "4%", top: "12%", width: "80%", height: "80%" }} />
             <button
               type="button"
@@ -143,6 +143,10 @@ export function Records({ records }: { records: Track[] }) {
               className={`absolute bottom-[5%] right-[6%] size-2 rounded-full transition-colors duration-300 ${playing ? "bg-accent" : "bg-line"}`}
               aria-hidden
             />
+            {/* The verse's sound effects, while the needle is down. */}
+            {["BOOM!", "BAP!", "WUB!"].map((s, i) => (
+              <span key={s} className={`comic-only sfx sfx-${i + 1}`} aria-hidden>{s}</span>
+            ))}
           </div>
 
           <div className="min-w-0 md:mx-auto md:mt-5 md:max-w-[460px]" aria-live="polite">
